@@ -407,3 +407,7 @@ uv run ruff format . && uv run ruff check --fix .
 <div align="center">
   <sub>Ontwikkeld door <a href="https://github.com/cedanl">CEDA NL</a> · EUPL-1.2-licentie</sub>
 </div>
+
+## Presentaties
+
+- 261207 — Evalueer je eigen selectie (testsessie NVMO-werkgroep selectie) — [bron](presentaties/261207_nvmo_testsessie/) · pdf: nog op SharePoint zetten
