@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evalueer je eigen selectie</title>
+<meta name="cedapress-bron" content="sha256:748701beeeab957b">
+<meta name="cedapress-fancy" content="B">
+<!--
+  cedapress HTML-frame (overgenomen uit clanna-frame v2: delen-navigatie, datacomponenten, GSAP-animaties) —
+  gebaseerd op het deck "Welk open-source model kan mijn LLM-wiki het beste onderhouden?" van Janna Berkhout (KIS).
+  Huisstijl: vormgever-npuls-huisstijl. Assets komen uit het Npuls-assetpakket via de map npuls/ naast dit
+  bestand (junction/symlink naar de cache, aangemaakt door renderers/html/prepare.mjs; niet in git).
+  Gegenereerd uit bron.md: de meta cedapress-bron is de hash van die bron (check.mjs vergelijkt).
+-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<!-- fonts (via CDN-@import) en basistokens uit het assetpakket -->
+<link rel="stylesheet" href="npuls/web/npuls.css">
+<style>
+
+/* ============================================================
+   NPULS DESIGN TOKENS: alle kleuren, fonts (--npuls-*, --licht-*, --npuls-grijs, --font-primair/-secundair)
+   komen uit npuls/web/npuls.css, dat wordt gegenereerd uit design-tokens.json. Hier geen eigen hex-kleuren.
+   Alleen de slide-variabelen die ervan afgeleid zijn staan hier.
+   ============================================================ */
+:root{
+  --ink:var(--npuls-zwart);
+  --paper:var(--npuls-wit);
+  --accent:var(--npuls-blauw);
+  --accent-2:var(--npuls-geel);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--font-primair);
+  font-weight:400;
+  color:var(--ink);
+  background:var(--npuls-zwart);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ============================================================
+   SLIDE FRAME
+   ============================================================ */
+.deck{position:relative;width:100vw;height:100vh;overflow:hidden}
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  padding:clamp(28px,4.2vw,80px) clamp(28px,5.5vw,110px) clamp(72px,7vh,104px);
+  background:var(--paper);
+  color:var(--ink);
+  overflow:hidden;
+  opacity:0;visibility:hidden;
+  transform:translateY(14px);
+  transition:opacity .38s ease,transform .38s ease,visibility .38s;
+}
+.slide.active{opacity:1;visibility:visible;transform:translateY(0);z-index:2}
+.slide>*{position:relative;z-index:3}
+/* slide-varianten (.s-*), kaartkleuren (.card.<kleur>), heldenkaart (.held) en icoontegels (.ico.<kleur>): npuls/web/npuls.css, gegenereerd uit design-tokens.json */
+
+
+/* ============================================================
+   TYPOGRAFIE
+   ============================================================ */
+h1{font-size:clamp(36px,5.2vw,110px);font-weight:600;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.7vw,76px);font-weight:600;line-height:1.1;letter-spacing:-.015em}
+h3{font-size:clamp(18px,2.1vw,44px);font-weight:600;line-height:1.2}
+p,li{font-size:clamp(16px,1.75vw,36px);line-height:1.42}
+.lede{
+  font-family:var(--font-secundair);font-weight:300;
+  font-size:clamp(19px,2.2vw,46px);line-height:1.38;
+  max-width:34ch;
+}
+.label{
+  display:inline-flex;align-items:center;gap:.5em;
+  font-size:clamp(11px,1.05vw,22px);font-weight:600;
+  text-transform:uppercase;letter-spacing:.08em;
+}
+.kicker{
+  display:inline-block;align-self:flex-start;
+  background:var(--accent);color:var(--paper);
+  padding:.42em .95em;border-radius:99px;
+  font-size:clamp(11px,1.05vw,22px);font-weight:600;
+  text-transform:uppercase;letter-spacing:.08em;
+  margin-bottom:clamp(14px,1.8vh,24px);
+}
+.s-blauw .kicker,.s-groen .kicker,.s-oranje .kicker{color:var(--npuls-zwart)}
+.slide-head{margin-bottom:clamp(14px,2.2vh,32px);flex-shrink:0;max-width:90%}
+.slide-head h2 .hl{color:var(--accent)}
+.sub{margin-top:.6em;opacity:.8;max-width:none;font-size:clamp(15px,1.55vw,32px)}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-start}
+/* inhoud in het optische midden van de vrije ruimte: 40 % boven, 60 % onder. Geen lege onderhelft en geen lege band
+   onder de titel (Aslam, 2026-11-12); gelijk aan OPTISCH in renderers/pptx/build_potx.py */
+.body::before{content:'';flex:2 1 0}
+.body::after{content:'';flex:3 1 0}
+/* een split staat op zijn eigen hoogte in het optische midden; grafiek en Mentimeter vullen de ruimte zelf */
+.body>.split{flex:0 1 auto}
+.body:has(>.chart-wrap,>.menti-wrap)::before,.body:has(>.chart-wrap,>.menti-wrap)::after{display:none}
+strong{font-weight:600}
+.mono{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.92em}
+.payoff{font-weight:600;letter-spacing:-.01em}
+
+/* ============================================================
+   COMPONENTEN
+   ============================================================ */
+.grid{display:grid;gap:clamp(12px,1.35vw,22px)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+.card{
+  background:var(--npuls-wit);
+  border-radius:20px;
+  padding:clamp(16px,1.9vw,42px);
+  display:flex;flex-direction:column;gap:.55em;
+}
+.card.row{flex-direction:row;align-items:center;gap:1.2em}
+.card p{opacity:.85}
+.card h3{letter-spacing:-.01em}
+
+.ico{
+  width:clamp(38px,3.9vw,76px);height:clamp(38px,3.9vw,76px);
+  border-radius:27%;flex-shrink:0;
+  display:grid;place-items:center;
+  font-size:clamp(16px,1.65vw,32px);
+}
+
+.steps{display:flex;flex-direction:column;gap:clamp(8px,1.3vh,20px)}
+.step{display:flex;gap:clamp(11px,1.1vw,18px);align-items:flex-start;
+  background:var(--npuls-wit);border-radius:18px;padding:clamp(10px,.95vw,15px) clamp(13px,1.2vw,20px)}
+.step .num{
+  flex-shrink:0;width:clamp(30px,2.4vw,46px);height:clamp(30px,2.4vw,46px);
+  border-radius:99px;display:grid;place-items:center;font-weight:600;
+  font-size:clamp(12px,1vw,22px);
+}
+.step-t{font-weight:600;font-size:clamp(16px,1.85vw,38px);margin-bottom:.2em}
+.step p{opacity:.8}
+
+/* componenten uit ceda-powerpoint-maker (Edwin): stapkolom, kerncijfer naast lead, heldenkaart, notitiebalk,
+   inzichtregel, lijstkaart, pillenkaart. Kleuren alleen via tokens. */
+.steps.kol{flex-direction:row;align-items:stretch}
+.steps.kol .step{flex:1;flex-direction:column;gap:.7em;padding:clamp(14px,1.6vw,30px)}
+.steps.kol .num{width:clamp(34px,3.4vw,66px);height:clamp(34px,3.4vw,66px);font-size:clamp(14px,1.35vw,26px)}
+.lead-cijfer{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(22px,3.4vw,64px);align-items:center}
+.lead-cijfer .lead{font-size:clamp(24px,3.6vw,70px);line-height:1.25}
+.lead-cijfer .card{min-height:clamp(200px,42vh,460px);justify-content:center;padding:clamp(22px,3vw,60px)}
+.lead-cijfer .big-num{font-size:clamp(64px,10.5vw,200px)}
+.lead-cijfer .stat .cap{font-size:clamp(12px,1.2vw,24px);opacity:1}
+.lead-cijfer .card .big-num{color:var(--npuls-oranje)}
+.held{border-radius:20px;padding:clamp(22px,3vw,56px);display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(18px,2.4vw,44px);align-items:center;min-height:50vh}
+.held .eyebrow{font-size:clamp(11px,1.05vw,22px);font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8em}
+.held .vraag{font-family:var(--font-secundair);font-weight:300;font-size:clamp(24px,2.9vw,56px);line-height:1.2}
+.held img{width:100%;max-height:44vh;object-fit:contain}
+.notitie{background:var(--npuls-roze);color:var(--npuls-zwart);border-radius:20px;padding:clamp(12px,1.3vw,24px) clamp(16px,1.8vw,32px);display:flex;align-items:center;gap:1em;margin-top:clamp(12px,1.7vh,22px)}
+.inzichten{display:flex;flex-direction:column;gap:clamp(8px,1.2vh,16px)}
+.inzicht{display:grid;grid-template-columns:auto clamp(70px,9vw,150px) 1fr auto;align-items:center;gap:clamp(12px,1.4vw,24px);background:var(--npuls-wit);border-radius:20px;padding:clamp(10px,1.1vw,20px) clamp(14px,1.5vw,26px)}
+.inzicht span:not(.tag){font-size:clamp(15px,1.6vw,32px)}
+.pillen li{font-size:clamp(15px,1.6vw,32px)}
+.inzicht b{font-weight:600;font-size:clamp(17px,1.9vw,38px)}
+.inzicht .tag{font-size:clamp(18px,.95vw,22px);font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--npuls-blauw)}
+.pillen{list-style:none;display:flex;flex-direction:column;gap:.5em}
+.pillen li{background:var(--npuls-wit);border-radius:16px;padding:.55em 1em}
+.card .pillen li{background:var(--licht-blauw)}
+.card .lijst{list-style:none;display:flex;flex-direction:column;gap:.5em}
+.card .lijst li{display:flex;gap:.7em;align-items:flex-start}
+.card .lijst li::before{content:"";flex:none;width:.6em;height:.6em;margin-top:.55em;border-radius:99px;background:var(--accent)}
+
+.minirow{display:flex;justify-content:space-between;align-items:baseline;gap:1em;
+  padding:.4em 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:clamp(14px,1.6vw,34px)}
+.minirow b{font-weight:600;font-variant-numeric:tabular-nums}
+
+.badge{
+  display:inline-block;font-style:normal;font-weight:600;
+  font-size:clamp(9px,.72vw,11px);text-transform:uppercase;letter-spacing:.07em;
+  padding:.28em .6em;border-radius:99px;margin-left:.45em;vertical-align:.08em;
+  background:var(--npuls-zwart);color:var(--npuls-geel);
+}
+
+/* scorebalken: --w op .bar-fill zet de lengte, animeert bij binnenkomst */
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  column-gap:clamp(10px,1.1vw,18px);row-gap:clamp(8px,1.25vh,17px);align-items:center}
+.bar-row{display:contents}
+.bars.groot{row-gap:clamp(18px,3.4vh,44px)}
+.bars.groot .bar-track{height:clamp(36px,5vw,96px)}
+/* kaart naast een grafiek die zegt wat opvalt: even hoog als de grafiek, zoals in de pptx */
+.card.takeaway{min-height:clamp(200px,46vh,500px);justify-content:center}
+.bars.groot .bar-name,.bars.groot .bar-val{font-size:clamp(18px,2vw,40px)}
+.bar-name{font-weight:600;font-size:clamp(14px,1.6vw,34px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-name .tag{font-weight:400;opacity:.55;font-size:.82em}
+.bar-track{position:relative;height:clamp(20px,2.1vw,34px);background:rgba(0,0,0,.075);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;width:0;transition:width .85s cubic-bezier(.2,.75,.3,1)}
+.slide.active .bar-fill{width:var(--w)}
+.bar-val{font-weight:600;font-variant-numeric:tabular-nums;font-size:clamp(14px,1.6vw,34px);min-width:3.4em;text-align:right}
+.bar-row.win .bar-name{color:var(--npuls-blauw)}
+.bar-row.ref .bar-name,.bar-row.ref .bar-val{opacity:.55}
+.bar-row.ref .bar-name{font-style:italic}
+
+.legend{display:flex;flex-wrap:wrap;gap:clamp(10px,1.2vw,22px);margin-top:clamp(12px,1.6vh,20px);font-size:clamp(11px,.9vw,14px);opacity:.8}
+.legend span{display:inline-flex;align-items:center;gap:.5em}
+.swatch{width:13px;height:13px;border-radius:4px;display:inline-block}
+
+/* titelslide — gecentreerd */
+.title-body{align-items:center;justify-content:center;text-align:center}
+.title-body::before,.title-body::after{flex:1 1 0;max-height:none}
+.title-body h1{max-width:18ch}
+.title-body .lede{max-width:46ch}
+
+/* Mentimeter */
+.menti-wrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(7px,1vh,12px)}
+.menti-frame{position:relative;height:100%;width:auto;aspect-ratio:16/9;max-width:100%;
+  border-radius:20px;overflow:hidden;background:var(--npuls-wit);box-shadow:0 2px 18px rgba(0,0,0,.07)}
+.menti-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.menti-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:.7em;text-align:center;padding:clamp(18px,2.5vw,40px);
+  background:var(--npuls-wit);border:2px dashed rgba(0,0,0,.18);border-radius:20px}
+.menti-placeholder p{max-width:52ch;opacity:.75}
+.menti-placeholder code{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.92em;
+  background:rgba(0,0,0,.06);padding:.15em .45em;border-radius:6px}
+.menti-hint{flex-shrink:0;font-size:clamp(10px,.85vw,13px);opacity:.6;text-align:center}
+
+/* procesketen: node → hop → node */
+.chain{display:flex;align-items:stretch;gap:clamp(6px,.75vw,12px)}
+.node{flex:1;display:flex;flex-direction:column;justify-content:center;background:var(--npuls-wit);border-radius:14px;padding:clamp(9px,.85vw,14px) clamp(10px,.95vw,16px);min-width:0}
+.node b{display:block;font-size:clamp(16px,1.8vw,38px);font-weight:600}
+.node span{display:block;font-size:clamp(14px,1.5vw,30px);opacity:.7;margin-top:.15em;line-height:1.35}
+.node.lblauw{background:var(--licht-blauw)}
+.node.lgeel{background:var(--licht-geel)}
+.node.lgroen{background:var(--licht-groen)}
+.hop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25em;flex-shrink:0;padding:0 .1em;color:var(--accent-2)}
+.hop b{font-size:clamp(10px,1vw,20px);font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.hop i{font-size:clamp(12px,1vw,15px)}
+
+/* grafiek (inline SVG) */
+.chart-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.chart{width:100%;height:auto;max-height:100%;display:block}
+.chart .ax{font-family:var(--font-primair);font-size:15px;font-weight:500;fill:var(--npuls-zwart);opacity:.5}
+.chart .ann{font-family:var(--font-primair);font-size:15px;font-weight:600;opacity:.85}
+.chart-foot{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(10px,1.6vw,28px);margin-top:clamp(8px,1.2vh,16px)}
+.chip{display:inline-flex;align-items:baseline;gap:.5em;background:var(--npuls-wit);border-radius:14px;padding:.55em .95em}
+.chip b{font-size:clamp(18px,2vw,42px);font-weight:600;letter-spacing:-.02em}
+.chip span{font-size:clamp(11px,.88vw,13.5px);font-weight:600;text-transform:uppercase;letter-spacing:.07em;opacity:.65}
+.src{font-size:clamp(10.5px,.85vw,13px);opacity:.55;margin-left:auto}
+
+/* tabel: rijen als witte pillen */
+table{width:100%;border-collapse:separate;border-spacing:0 clamp(5px,.5vw,10px);font-size:clamp(14px,1.5vw,32px)}
+th{
+  text-align:left;font-weight:600;font-size:clamp(11px,1.05vw,22px);
+  text-transform:uppercase;letter-spacing:.07em;opacity:.6;
+  padding:0 .8em .2em;
+}
+td{padding:.5em .8em;background:var(--npuls-wit);vertical-align:top}
+tr td:first-child{border-radius:12px 0 0 12px;font-weight:600}
+tr td:last-child{border-radius:0 12px 12px 0}
+
+/* uitgelicht */
+.pull{
+  font-family:var(--font-secundair);font-weight:300;
+  font-size:clamp(20px,2.5vw,36px);line-height:1.25;
+  max-width:24ch;
+}
+.big-num{font-size:clamp(40px,5vw,76px);font-weight:600;line-height:.95;letter-spacing:-.03em}
+.stat{display:flex;flex-direction:column;gap:.25em}
+.stat .cap{font-size:clamp(12px,.95vw,22px);font-weight:600;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+
+ul.ticks{list-style:none;display:flex;flex-direction:column;gap:.55em}
+ul.ticks li{display:flex;gap:.7em;align-items:flex-start}
+ul.ticks li i{margin-top:.28em;font-size:.82em;color:var(--accent)}
+ul.ticks.groot{gap:.8em}
+ul.ticks.groot li{font-size:clamp(18px,1.9vw,30px);line-height:1.3}
+
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(22px,3vw,58px);align-items:center;flex:1;min-height:0}
+
+/* Npuls-illustraties (npuls/illustraties) */
+.illu{display:block;width:100%;height:auto;max-height:min(52vh,520px);object-fit:contain}
+.illu-sm{display:block;width:clamp(64px,7vw,120px);height:auto}
+
+/* logo (npuls/logos/npuls-logo-roze.jpg, roze achtergrond: alleen op s-roze) */
+.logo{width:clamp(120px,13vw,220px);height:auto;display:block}
+
+/* ============================================================
+   VORMENTAAL — decoratieve SVG's in de hoeken
+   ============================================================ */
+.deco{position:absolute;z-index:1;pointer-events:none}
+.deco.tr{top:-4%;right:-3%}
+.deco.br{bottom:-8%;right:-4%}
+.deco.bl{bottom:-6%;left:-5%}
+.deco.tl{top:-6%;left:-4%}
+
+/* ============================================================
+   NPULS-TEMPLATE — logo, bogen en layouts uit het officiële
+   pptx-template (npuls/pptx/Npuls_powerpoint-template.potx).
+   Vormen: npuls/vormen/*.svg
+   ============================================================ */
+
+/* logo linksboven (zwarte SVG; wit via invert op blauw, groen en oranje) */
+.npuls-logo{
+  position:absolute;z-index:4;
+  top:clamp(22px,6.5vh,72px);left:clamp(28px,5.5vw,110px);
+  width:clamp(110px,14vw,270px);height:auto;
+  filter:var(--logo-filter,none);
+}
+.npuls-logo.groot{position:relative;top:auto;left:auto;width:clamp(220px,25vw,440px)}
+.slide:has(.npuls-logo:not(.groot)){padding-top:clamp(96px,18vh,200px)}
+.s-blauw,.s-groen,.s-oranje{--logo-filter:invert(1)}
+.partner-paneel{--logo-filter:none}
+
+/* drie bogen rechtsonder: het vaste Npuls-template-motief.
+   Schrijf <div class="deco bogen"></div>; het script zet de SVG erin. */
+.bogen{
+  position:absolute;right:0;bottom:0;z-index:1;pointer-events:none;
+  width:clamp(110px,14.5vw,280px);aspect-ratio:1;
+}
+.bogen svg{display:block;width:100%;height:100%}
+.bogen path{fill:var(--boog,var(--npuls-oranje))}
+.s-geel,.s-oranje{--boog:var(--npuls-zwart)}
+.s-blauw,.s-groen{--boog:var(--npuls-wit)}
+.s-roze{--boog:var(--npuls-oranje)}
+
+/* tegels: vierkante vormblokken uit het template */
+.tegel{display:block;width:100%;height:100%;object-fit:cover}
+
+/* Titeldia: zoals de potx: grote oranje titel met oranje ondertitel, twee metaregels in Cooper onderaan, logo + bogen */
+.lay-titel .body{justify-content:flex-end}
+.lay-titel .body::before{flex:1 1 0}
+.lay-titel .body::after{display:none}
+.lay-titel h1{font-size:clamp(44px,6.8vw,132px);color:var(--npuls-oranje);max-width:none;letter-spacing:-.025em}
+.lay-titel .lede{font-family:var(--font-primair);font-weight:400;color:var(--npuls-oranje);font-size:clamp(19px,2.4vw,46px);margin-top:clamp(8px,1.4vh,20px);max-width:40ch}
+.lay-titel .meta{margin-top:clamp(32px,9vh,120px);font-family:var(--font-secundair);font-weight:300;font-size:clamp(16px,1.85vw,36px);line-height:1.6}
+.lay-titel .meta p{font-size:inherit;line-height:inherit}
+
+/* Titeldia 3 — grijze driehoek links op een verzadigde slide */
+.lay-driehoek::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:31%;z-index:0;
+  background:var(--npuls-grijs);clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.lay-driehoek{padding-left:36%}
+.lay-driehoek .body{justify-content:center}
+.lay-driehoek .body::before,.lay-driehoek .body::after{display:none}
+.lay-driehoek h1{font-size:clamp(38px,5vw,74px);max-width:15ch}
+
+/* Sectiescheider — vol vlak, grote kop onderaan, bogen */
+.slide.lay-sectie{padding-bottom:clamp(96px,13vh,150px)}
+.lay-sectie .body{justify-content:flex-end}
+.lay-sectie .body::before,.lay-sectie .body::after{display:none}
+.lay-sectie .nr{font-size:clamp(15px,1.3vw,20px);font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:.6em}
+.lay-sectie h1{font-size:clamp(44px,6vw,92px);max-width:14ch}
+
+/* Tussendia — gekleurde band links, grijs vlak rechts */
+.lay-band{
+  background:linear-gradient(90deg,var(--paper) 0 32%,var(--npuls-grijs) 32% 100%);
+  display:grid;grid-template-columns:32% 1fr;padding:0;
+}
+.lay-band>.band-l{padding:clamp(28px,4.2vw,80px) clamp(24px,3vw,56px) clamp(72px,7vh,104px) clamp(28px,5.5vw,110px);display:flex;flex-direction:column;justify-content:flex-end}
+.lay-band>.band-r{color:var(--npuls-zwart);padding:clamp(28px,4.2vw,80px) clamp(28px,5.5vw,110px) clamp(72px,7vh,104px) clamp(28px,4vw,72px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.lay-band .band-l .big-num{font-size:clamp(64px,8vw,140px)}
+
+/* Quote — Cooper, groot, met openingsteken in de accentkleur */
+.lay-quote .body{justify-content:center}
+.lay-quote .body::before,.lay-quote .body::after{display:none}
+.quote{font-family:var(--font-secundair);font-weight:300;font-size:clamp(28px,4vw,80px);line-height:1.15;max-width:20ch}
+.quote::before{content:'\201C';display:block;color:var(--accent-2);font-size:1.9em;line-height:.6;margin-bottom:.15em}
+.lay-quote .split{grid-template-columns:1.8fr 1fr}
+.lay-quote .quote{max-width:24ch}
+.quote-bron{margin-top:clamp(16px,2.4vh,30px);font-weight:600}
+
+/* Tekst en vorm-blokken — 2×3 tegels tegen de rechterrand */
+.tegels{
+  position:absolute;right:0;top:0;bottom:0;z-index:1;
+  height:100%;aspect-ratio:2/3;
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);
+}
+.lay-blokken{padding-right:calc(100vh*2/3 + clamp(28px,4vw,80px))}
+
+/* Afbeeldingen en vormen — grijs vlak met twee verspringende tegels */
+.lay-vormen{background:var(--npuls-grijs);--ink:var(--npuls-zwart);color:var(--ink);padding-right:52%}
+.vormen-duo{position:absolute;inset:0;z-index:1;pointer-events:none}
+.vormen-duo .tegel{position:absolute;width:50vh;height:50vh}
+.vormen-duo .tegel:first-child{top:0;right:calc(10% + 25vh)}
+.vormen-duo .tegel:last-child{bottom:0;right:10%}
+.vormen-duo::after{content:'';position:absolute;top:50vh;right:0;width:calc(10% + 25vh);border-top:1.5px solid var(--npuls-oranje)}
+
+/* Stappen — oranje golf links, grijze stappen rechts */
+.lay-stappen .golf{position:absolute;left:0;top:50%;transform:translateY(-42%);width:30%;height:auto;z-index:1;pointer-events:none}
+.lay-stappen{padding-left:36%}
+.lay-stappen .step{background:var(--npuls-grijs)}
+
+/* Partnerslide — tekst links, roze paneel met logo rechts */
+.lay-partner{padding-right:54%}
+.partner-paneel{position:absolute;right:0;top:0;bottom:0;width:50%;z-index:1;background:var(--npuls-roze);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3vh,40px)}
+.partner-logos{display:flex;gap:clamp(18px,2.4vw,44px);align-items:center;flex-wrap:wrap;justify-content:center}
+.partner-logos img{height:clamp(36px,5vh,64px);width:auto}
+
+/* Einddia: zoals de potx: tegelmozaïek links, groot logo vanaf het midden, "Onderwijs bewegen." eronder, CC-licentie */
+.lay-eind{padding-left:max(50vw,calc(100vh*2/3 + clamp(36px,5vw,96px)))}
+.lay-eind .npuls-logo.groot{width:min(39.5vw,calc(100vw - 100vh*2/3 - 2*clamp(36px,5vw,96px)))}
+.lay-eind .payoff{font-weight:400;font-size:clamp(20px,2.9vw,56px);margin-top:clamp(14px,3vh,34px)}
+.lay-eind .payoff strong{font-weight:600}
+.lay-eind .tegels{left:0;right:auto}
+.lay-eind .body{justify-content:center;align-items:flex-start}
+.lay-eind .body::before,.lay-eind .body::after{display:none}
+.cc{position:absolute;right:clamp(28px,4vw,80px);bottom:clamp(22px,4vh,48px);width:clamp(90px,8vw,150px);height:auto;z-index:3}
+
+@media (max-aspect-ratio:4/3){
+  .lay-blokken,.lay-eind{padding-left:clamp(28px,5.5vw,110px);padding-right:clamp(28px,5.5vw,110px)}
+  .lay-blokken .tegels,.lay-eind .tegels{display:none}
+}
+
+
+/* vaste CEDA-slides (gelijk aan powerclaude/clidev): Wie is CEDA, Wie zijn wij, Blijf in contact */
+.ceda-punten{list-style:none;display:flex;flex-direction:column;gap:.7em;margin-top:clamp(16px,2.6vh,32px)}
+.ceda-punten li{display:flex;align-items:center;gap:.8em}
+.ceda-punten .stip{width:.8em;height:.8em;border-radius:99px;flex-shrink:0}
+.foto{display:block;width:100%;height:auto;max-height:min(58vh,560px);object-fit:cover;border-radius:20px}
+/* Wie zijn wij: zoals de pptx: foto 3:2 op de marge, projecten ernaast in het midden */
+.team{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,3.6vw,72px);align-items:center}
+.team .foto{height:min(58vh,calc((100vw - 2*clamp(28px,5.5vw,110px)) * .38));width:auto;max-height:none;aspect-ratio:3/2;object-position:50% 30%}
+.projecten .lede{margin-bottom:.5em}
+.projecten p+p{margin-top:.45em}
+.projecten strong{color:var(--accent)}
+.linkkaart{background:var(--npuls-wit);border-radius:20px;padding:clamp(16px,1.6vw,28px);display:flex;flex-direction:column;align-items:center;gap:.7em;text-decoration:none;color:var(--npuls-zwart)}
+.linkkaart b{font-size:clamp(16px,1.7vw,36px);font-weight:600}
+.pill{display:inline-block;padding:.38em 1.1em;border-radius:99px;font-size:clamp(11px,1.05vw,22px);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.pill.blauw{background:var(--npuls-blauw);color:var(--npuls-roze)}
+.pill.groen{background:var(--npuls-groen);color:var(--npuls-zwart)}
+.pill.oranje{background:var(--npuls-oranje);color:var(--npuls-zwart)}
+.contact-body{align-items:center;text-align:center}
+
+/* ============================================================
+   DATACOMPONENTEN v2 (inspiratie: domeinteamdeck studentprognose)
+   ============================================================ */
+
+/* voortgang per partij: data-fasen="v,v,n,x,-" (v afgerond, n nu, x volgende, - leeg) */
+.tracker{--fasen:5;display:flex;flex-direction:column}
+.tr-kop,.tr-rij{display:grid;grid-template-columns:minmax(12ch,1.5fr) repeat(var(--fasen),minmax(0,1fr)) minmax(10ch,1.3fr);
+  column-gap:clamp(4px,.45vw,8px);align-items:center}
+.tr-kop{padding-bottom:.45em;border-bottom:2px solid var(--npuls-blauw)}
+.tr-kop span{font-size:clamp(9.5px,.78vw,12px);font-weight:600;text-transform:uppercase;letter-spacing:.06em;text-align:center;opacity:.75}
+.tr-kop span:first-child,.tr-kop span:last-child{text-align:left}
+.tr-rij{padding:clamp(5px,.75vh,10px) 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.tr-rij>b{font-weight:600;font-size:clamp(12.5px,1.05vw,16px);line-height:1.2}
+.tr-rij>b small{display:block;font-weight:400;font-size:.78em;opacity:.65}
+.tr-stand{font-size:clamp(11.5px,.95vw,14.5px);padding-left:clamp(8px,1vw,16px);opacity:.85}
+.tr-groep{font-size:clamp(10px,.8vw,12.5px);font-weight:600;text-transform:uppercase;letter-spacing:.07em;opacity:.6;margin-top:clamp(8px,1.2vh,14px)}
+.seg{position:relative;height:clamp(14px,1.3vw,22px);border-radius:6px;background:rgba(0,0,0,.06);overflow:hidden}
+.seg i{position:absolute;inset:0;border-radius:6px;transform-origin:left}
+.seg.af i{background:var(--npuls-blauw)}
+.seg.nu i{background:var(--npuls-oranje)}
+.seg.volgend,.swatch.volgend{background:repeating-linear-gradient(135deg,var(--licht-oranje) 0 6px,var(--npuls-oranje) 6px 8px)}
+
+/* tijdlijn met NU-lijn: --n kolommen op de as, balken met --van/--tot (in kolommen) */
+.tijdlijn{--n:12;--naam:clamp(130px,15vw,260px);--gat:clamp(10px,1.2vw,20px);position:relative}
+.tl-as,.tl-rij{display:grid;grid-template-columns:var(--naam) 1fr;column-gap:var(--gat);align-items:center}
+.tl-as>div{display:grid;grid-template-columns:repeat(var(--n),1fr);border-bottom:2px solid var(--npuls-blauw)}
+.tl-as span{font-size:clamp(9.5px,.78vw,12.5px);font-weight:600;opacity:.65;padding-bottom:.35em;white-space:nowrap}
+.tl-rij{height:clamp(42px,6vh,64px);border-bottom:1px solid rgba(0,0,0,.08)}
+.tl-rij>b{font-weight:600;font-size:clamp(12.5px,1.05vw,16px);line-height:1.2}
+.tl-rij>b small{display:block;font-weight:400;font-size:.78em;opacity:.65}
+.tl-baan{position:relative;height:100%}
+.tl-balk{position:absolute;top:22%;bottom:22%;left:calc(var(--van) / var(--n) * 100%);width:calc((var(--tot) - var(--van)) / var(--n) * 100%);
+  border-radius:10px;background:var(--npuls-blauw);color:var(--npuls-wit);font-style:normal;font-weight:600;
+  font-size:clamp(10.5px,.85vw,13px);display:flex;align-items:center;justify-content:flex-end;padding:0 .8em;white-space:nowrap;transform-origin:left}
+.tl-balk.verwacht{background:repeating-linear-gradient(135deg,var(--npuls-oranje) 0 12px,var(--licht-oranje) 12px 24px);color:var(--npuls-zwart)}
+.tl-balk.licht{background:var(--licht-groen);color:var(--npuls-zwart);border:2px dashed var(--npuls-groen)}
+.tl-nu{position:absolute;top:0;bottom:0;border-left:2px dashed var(--npuls-oranje);pointer-events:none;
+  left:calc(var(--naam) + var(--gat) + (100% - var(--naam) - var(--gat)) * var(--op) / var(--n))}
+.tl-nu span{position:absolute;bottom:-1.6em;left:0;transform:translateX(-50%);font-size:clamp(10px,.8vw,12.5px);font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--npuls-oranje);white-space:nowrap}
+
+/* voor/na: twee panelen met een stroom van nodes en de gevolgen */
+.voorna{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(12px,1.6vw,28px);align-items:stretch}
+.vn-paneel{background:var(--npuls-wit);border-radius:20px;padding:clamp(14px,1.4vw,24px);display:flex;flex-direction:column;gap:clamp(8px,1.1vh,14px)}
+.vn-paneel.na{box-shadow:inset 0 0 0 3px var(--npuls-groen)}
+.vn-kop{display:flex;align-items:center;gap:.7em;font-weight:600;font-size:clamp(14px,1.18vw,18px)}
+.vn-flow{display:flex;flex-direction:column;align-items:stretch;gap:clamp(3px,.5vh,6px)}
+.vn-flow .node{background:var(--licht-blauw);flex:none}
+.vn-paneel.voor .vn-flow .node{background:var(--licht-oranje)}
+.vn-flow>i{align-self:center;font-size:clamp(11px,.9vw,14px);opacity:.55}
+.vn-gevolg{list-style:none;display:flex;flex-direction:column;gap:.35em;margin-top:auto;padding-top:.5em;border-top:1px solid rgba(0,0,0,.08)}
+.vn-gevolg li{display:flex;gap:.6em;align-items:flex-start}
+.vn-gevolg li i{margin-top:.3em;font-size:.85em}
+.voor .vn-gevolg li i{color:var(--npuls-oranje)}
+.na .vn-gevolg li i{color:var(--npuls-groen)}
+.vn-pijl{display:grid;place-items:center;font-size:clamp(20px,2vw,32px);color:var(--accent)}
+
+/* risicotabel: table.risico, stip in de eerste kolom geeft het niveau */
+.niv{display:inline-block;width:.75em;height:.75em;border-radius:99px;margin-right:.55em;vertical-align:.02em}
+.niv.hoog{background:var(--npuls-oranje)}
+.niv.midden{background:var(--npuls-geel)}
+.niv.laag{background:var(--npuls-groen)}
+table.risico td:last-child{color:var(--npuls-blauw);font-weight:600}
+
+/* probleem → les */
+.lessen{display:flex;flex-direction:column;gap:clamp(6px,1vh,12px)}
+.les-kop,.les{display:grid;grid-template-columns:1fr clamp(30px,3.4vw,56px) 1.1fr;align-items:stretch}
+.les-kop span{font-size:clamp(10px,.8vw,12.5px);font-weight:600;text-transform:uppercase;letter-spacing:.08em;opacity:.65}
+.les-kop span:last-child{color:var(--accent);opacity:1}
+.les-l,.les-r{border-radius:16px;padding:clamp(9px,1vw,15px) clamp(12px,1.3vw,20px);display:flex;align-items:center;gap:.7em}
+.les-l{background:var(--npuls-wit);font-weight:600}
+.les-r{background:var(--npuls-blauw);color:var(--npuls-wit)}
+.les-r i{color:var(--npuls-geel)}
+.les>i{align-self:center;justify-self:center;color:var(--accent-2);font-size:clamp(14px,1.2vw,20px)}
+
+/* ============================================================
+   NAVIGATIE — linksonder (rechtsonder is voor de bogen)
+   ============================================================ */
+.nav{
+  position:fixed;left:0;bottom:0;z-index:20;
+  display:flex;align-items:center;gap:clamp(14px,1.6vw,26px);
+  padding:clamp(12px,1.4vh,20px) clamp(28px,5.5vw,110px);
+  pointer-events:none;
+}
+.nav.na-tegels{left:calc(100vh*2/3)}
+.dots{display:flex;gap:7px;pointer-events:auto}
+.dot{
+  width:8px;height:8px;border-radius:99px;border:none;cursor:pointer;padding:0;color:inherit;
+  background:currentColor;opacity:.25;transition:opacity .2s,width .2s;
+}
+.dot.on{opacity:1;width:24px}
+.nav-right{display:flex;align-items:center;gap:14px;pointer-events:auto}
+.counter{font-size:clamp(11px,.9vw,13px);font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums;opacity:.65}
+.navbtn{
+  width:34px;height:34px;border-radius:99px;border:1.5px solid currentColor;
+  background:transparent;color:inherit;cursor:pointer;
+  display:grid;place-items:center;font-size:12px;opacity:.6;transition:opacity .2s;
+}
+.navbtn:hover{opacity:1}
+/* delen: verschijnen zodra een slide data-deel heeft, en vervangen dan de stippen */
+.delen{display:flex;flex-wrap:wrap;gap:clamp(10px,1.3vw,22px);pointer-events:auto}
+.delen button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:.5em;
+  font-size:clamp(10.5px,.85vw,13px);font-weight:600;letter-spacing:.03em;opacity:.5;transition:opacity .2s}
+.delen button::before{content:'';width:8px;height:8px;border-radius:99px;background:currentColor;opacity:.35}
+.delen button:hover,.delen button.on{opacity:1}
+.delen button.on::before{background:var(--deel-acc,currentColor);opacity:1}
+.nav.met-delen .dots{display:none}
+.brand{
+  position:fixed;top:clamp(18px,2.4vh,30px);right:clamp(28px,5.5vw,110px);z-index:20;
+  font-size:clamp(11px,.88vw,13px);font-weight:600;letter-spacing:.09em;text-transform:uppercase;opacity:.55;
+}
+
+/* lage schermen (beamers, 768px-laptops): alles een slag compacter */
+@media (max-height:840px){
+  /* lage schermen: alleen marges compacter, lettergrootte blijft via vw meeschalen */
+  .slide{padding-top:clamp(20px,3vw,52px);padding-bottom:62px}
+  .slide-head{margin-bottom:clamp(10px,1.7vh,20px)}
+  .kicker{margin-bottom:clamp(8px,1.3vh,16px)}
+}
+@media (max-width:820px){
+  .g4,.g3{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr;align-items:start}
+}
+@media print{
+  body{overflow:visible;background:var(--npuls-wit)}
+  .deck{height:auto}
+  .slide{position:relative;opacity:1;visibility:visible;transform:none;height:100vh;page-break-after:always;inset:auto}
+  .nav,.brand{display:none}
+  .bar-fill{width:var(--w)!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .slide,.bar-fill{transition:none}
+}
+</style>
+<style data-bron="referentiedeck">
+/* Windows koppelt 'Cooper Light' aan Cooper Black (Office-font): de echte naam eerst */
+:root{--npuls-font-secondary:'Cooper Lt BT','Cooper Light',Georgia,'Times New Roman',serif}
+/* uit referentiedeck A (CEDA in 2027 prioriteren): agenda, kop met timer, timer, invulvelden, verslag */
+table.agenda{font-size:clamp(14px,1.3vw,20px);border-spacing:0 clamp(5px,.9vh,10px)}
+table.agenda td{padding:clamp(9px,1.3vh,18px) 1em}
+.headrow{display:flex;justify-content:space-between;align-items:flex-start;gap:clamp(16px,2vw,32px);flex-shrink:0}
+.headrow .slide-head{max-width:none;flex:1}
+.timer{margin-top:clamp(22px,3.4vh,40px);display:flex;align-items:center;gap:.6em;background:var(--npuls-wit);border-radius:20px;padding:.5em .6em .5em 1.1em;flex-shrink:0}
+.timer .t-display{font-size:clamp(28px,3.2vw,52px);font-weight:600;font-variant-numeric:tabular-nums;min-width:3.4ch;line-height:1;letter-spacing:-.02em}
+.timer button{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:clamp(12px,1vw,15px);padding:.65em 1.1em;border-radius:99px;background:var(--npuls-blauw);color:var(--npuls-geel)}
+.timer button.sec{background:var(--npuls-roze);color:var(--npuls-blauw)}
+.timer.done{background:var(--npuls-oranje)}
+.timer.done .t-display{animation:ref-blink 1s steps(2) infinite}
+@keyframes ref-blink{50%{opacity:.3}}
+.field{background:var(--npuls-wit);border:2px dashed rgba(0,0,0,.2);border-radius:12px;padding:.55em .9em;font-size:clamp(13px,1.1vw,18px);line-height:1.45;outline:none;min-height:2.6em}
+.card .field{border-color:rgba(0,0,0,.14)}
+.field:focus{border:2px solid var(--npuls-blauw)}
+.field:empty::before{content:attr(data-ph);opacity:.45}
+.fills{display:flex;flex-direction:column;gap:clamp(7px,1.1vh,14px)}
+.card .fills{margin-top:.6em}
+.fill-row{display:grid;grid-template-columns:minmax(200px,26%) 1fr;gap:1.2em;align-items:center}
+.fill-row .lbl{display:flex;align-items:center;gap:.8em;font-weight:600;font-size:clamp(14px,1.2vw,19px);line-height:1.2}
+.savebar{display:flex;align-items:center;gap:1em;margin-top:clamp(12px,2vh,26px)}
+.savebtn{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:clamp(13px,1.05vw,16px);padding:.75em 1.3em;border-radius:99px;background:var(--npuls-blauw);color:var(--npuls-geel)}
+.savestate{font-size:clamp(11px,.9vw,14px);opacity:.7}
+@media print{.savebar,.timer button{display:none}}
+</style>
+</head>
+<body>
+
+<div class="brand" id="brand">CEDA · Evaluatietool Selectie</div>
+
+<div class="deck" id="deck">
+
+<!-- SLIDES:START -->
+
+<!-- ========== 1. TITEL (template: Titeldia) ========== -->
+<section class="slide s-roze lay-titel active">
+  <img class="npuls-logo" src="npuls/vormen/npuls-logo.svg" alt="Npuls">
+  <div class="deco bogen"></div>
+  <div class="body">
+    <h1>Evalueer je eigen selectie</h1>
+    <p class="lede">Testsessie met de selectie-evaluatietool</p>
+    <div class="meta"><p>CEDA · NKO · NVMO-werkgroep selectie</p><p>Maandag 7 december 2026 · SURF Utrecht</p></div>
+  </div>
+</section>
+
+<!-- INHOUD: zet de inhoudsslides hieronder, vóór het blok vaste slides (of vóór de afsluiting) -->
+
+<!-- ========== 2. DOEL EN AGENDA (ref-a-agenda) ==========
+  Notities: ruim de helft van de middag werken de deelnemers zelf. Koppel = selectie-expert + dataprofessional
+  van dezelfde opleiding. Bron programma: uitnodigingsmail (inleiding, uitleg, aan de slag, feedback); tijden zijn
+  een voorstel van CEDA.
+-->
+<section class="slide s-lgeel">
+  <div class="slide-head">
+    <span class="kicker">Doel en agenda · 180 min</span>
+    <h2>Vandaag: de tool testen <span class="hl">met jullie opleiding</span></h2>
+    <p class="sub">Uitkomst: jullie hebben de tool zelf gebruikt, wij weten wat werkt en wat mist.</p>
+  </div>
+  <div class="body">
+    <table class="agenda">
+      <thead><tr><th style="width:14%">Tijd</th><th>Onderdeel</th><th style="width:12%">Duur</th></tr></thead>
+      <tbody>
+        <tr><td><i class="swatch" style="background:var(--npuls-geel)"></i>&nbsp; 13:00</td><td><strong>Welkom en aanleiding</strong></td><td>15 min</td></tr>
+        <tr><td><i class="swatch" style="background:var(--npuls-groen)"></i>&nbsp; 13:15</td><td><strong>Uitleg en live demo</strong></td><td>40 min</td></tr>
+        <tr><td><i class="swatch" style="background:var(--npuls-oranje)"></i>&nbsp; 13:55</td><td><strong>Ronde 1: demodata</strong></td><td>35 min</td></tr>
+        <tr><td><i class="swatch" style="background:var(--npuls-roze)"></i>&nbsp; 14:30</td><td><strong>Pauze</strong></td><td>15 min</td></tr>
+        <tr><td><i class="swatch" style="background:var(--npuls-oranje)"></i>&nbsp; 14:45</td><td><strong>Ronde 2: eigen route</strong></td><td>35 min</td></tr>
+        <tr><td><i class="swatch" style="background:var(--npuls-blauw)"></i>&nbsp; 15:20</td><td><strong>Feedback</strong></td><td>30 min</td></tr>
+        <tr><td><i class="swatch" style="background:var(--npuls-blauw)"></i>&nbsp; 15:50</td><td><strong>Vervolg</strong></td><td>10 min</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== 3. SCHEIDER DEEL 1 (ref-a-scheider) ==========
+  Notities: hier geven de NVMO-werkgroep en ETHO de aanleiding (15 min). Daarna neemt CEDA de uitleg over.
+-->
+<section class="slide s-groen" data-deel="Uitleg">
+  <div class="body">
+    <div class="split">
+      <div>
+        <span class="kicker">Deel 1 · Uitleg</span>
+        <h1 style="max-width:13ch">Voorspelt onze selectie wie doorstroomt?</h1>
+        <p class="lede" style="margin-top:clamp(14px,2vh,24px)">Die vraag krijgt elke selecterende opleiding, en hij is lastig te beantwoorden.</p>
+      </div>
+      <img class="illu" src="npuls/illustraties/verrekijker.svg" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ========== 4. DRIE BESTANDEN (ref-a-kaarten) ==========
+  Notities: bron README "Wat doet deze tool" en de deelnemersmail. Stap 3 (1CijferHO met vertaaltabel) is voor de
+  dataprofessional het meeste werk.
+-->
+<section class="slide s-wit" data-deel="Uitleg">
+  <div class="slide-head">
+    <span class="kicker">Hoe het werkt</span>
+    <h2>Drie bestanden erin, <span class="hl">een dashboard eruit</span></h2>
+  </div>
+  <div class="body">
+    <div class="grid g3">
+      <div class="card lblauw"><div class="ico blauw"><i class="fa-solid fa-file-excel"></i></div><h3>1. Selectiescores</h3><p>Scores per kandidaat van een eerder cohort.</p></div>
+      <div class="card lgeel"><div class="ico geel"><i class="fa-solid fa-sliders"></i></div><h3>2. Config</h3><p>Welke kolommen scores zijn; de tool stelt hem voor.</p></div>
+      <div class="card lgroen"><div class="ico groen"><i class="fa-solid fa-link"></i></div><h3>3. 1CijferHO</h3><p>DUO-inschrijvingen, gekoppeld via een BSN-vertaaltabel.</p></div>
+    </div>
+    <div class="notitie"><p><strong>Lokaal:</strong> de gegevens blijven op je eigen laptop.</p></div>
+  </div>
+</section>
+
+<!-- ========== 5. VIER GROEPEN ==========
+  Notities: bron CLAUDE.md "The four groups", gecontroleerd op de demo's. Bachelor: nooit "Diploma gehaald" (geen diplomakolom);
+  master: meestal geen "Naar jaar 2". Analyses vergelijken twee groepen: succes (jaar 2 of diploma) tegen gestart zonder vervolg;
+  "Niet gestart" is alleen een telling, ook wie niet te koppelen was. Diploma telt van sept startjaar tot sept erna.
+  Doorstroom naar jaar 2 is retentie, geen studiesucces in brede zin:
+  herkansers tellen als doorgestroomd, switchers niet.
+-->
+<section class="slide s-lgroen" data-deel="Uitleg">
+  <div class="slide-head">
+    <span class="kicker">De uitkomst</span>
+    <h2>Per opleiding zie je <span class="hl">drie van de vier groepen</span></h2>
+    <p class="sub">De tool vergelijkt gestarte studenten met en zonder vervolg.</p>
+  </div>
+  <div class="body">
+    <div class="grid g4">
+      <div class="card"><div class="ico geel"><i class="fa-solid fa-door-closed"></i></div><h3>Niet gestart</h3><p>Afgewezen, niet begonnen of elders begonnen.</p></div>
+      <div class="card"><div class="ico oranje"><i class="fa-solid fa-person-walking-arrow-right"></i></div><h3>Gestart, niet naar jaar 2</h3><p>Geen inschrijving in het jaar erna.</p></div>
+      <div class="card"><div class="ico groen"><i class="fa-solid fa-stairs"></i></div><h3>Naar jaar 2 (bachelor)</h3><p>Ingeschreven in het tweede jaar.</p></div>
+      <div class="card"><div class="ico blauw"><i class="fa-solid fa-graduation-cap"></i></div><h3>Diploma gehaald (master)</h3><p>Diploma binnen het eerste jaar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 6. TABBLADEN ==========
+  Notities: bron CLAUDE.md "Dashboard tabs". Plus een PDF-rapport met alles bij elkaar, om te delen met de selectiecommissie.
+-->
+<section class="slide s-lblauw" data-deel="Uitleg">
+  <div class="slide-head">
+    <span class="kicker">Het dashboard</span>
+    <h2>Elk tabblad beantwoordt <span class="hl">één vraag</span></h2>
+  </div>
+  <div class="body">
+    <table>
+      <thead><tr><th style="width:26%">Tabblad</th><th>Vraag</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Wat valt op</strong></td><td>Wat zijn de belangrijkste bevindingen?</td></tr>
+        <tr><td><strong>Selectiescores</strong></td><td>Scoorden doorstromers hoger dan wie stopte?</td></tr>
+        <tr><td><strong>Demografie</strong></td><td>Verschilt doorstroom naar geslacht en vooropleiding?</td></tr>
+        <tr><td><strong>Verschiltoets</strong></td><td>Welke verschillen zijn groter dan toeval?</td></tr>
+        <tr><td><strong>Correlatie</strong></td><td>Welke onderdelen meten hetzelfde?</td></tr>
+        <tr><td><strong>Regressie</strong></td><td>Welke onderdelen voorspellen samen doorstroom?</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== 7. LEES VOORZICHTIG ==========
+  Notities: bron CLAUDE.md "Policy framing" en "Multiple testing". Voor de selectie-experts: een nulresultaat is geen
+  reden om een onderdeel te schrappen. Bereiksbeperking is het grootste probleem bij elke selectie-evaluatie.
+-->
+<section class="slide s-wit" data-deel="Uitleg">
+  <div class="slide-head">
+    <span class="kicker">Lees voorzichtig</span>
+    <h2>Geen verschil is <span class="hl">geen afkeuring</span></h2>
+  </div>
+  <div class="body">
+    <div class="inzichten">
+      <div class="inzicht"><div class="ico oranje"><i class="fa-solid fa-filter"></i></div><b>Bereik</b><span>Wie is afgewezen, heeft geen uitkomst. Dat drukt elk verband.</span><span class="tag">Let op</span></div>
+      <div class="inzicht"><div class="ico oranje"><i class="fa-solid fa-users"></i></div><b>Klein</b><span>De tool toont het kleinste effect dat je kunt aantonen.</span><span class="tag">Let op</span></div>
+      <div class="inzicht"><div class="ico groen"><i class="fa-solid fa-list-check"></i></div><b>Toetsen</b><span>p-waarden gecorrigeerd met Benjamini-Hochberg.</span><span class="tag">Geregeld</span></div>
+      <div class="inzicht"><div class="ico groen"><i class="fa-solid fa-eye-slash"></i></div><b>Privacy</b><span>Groepen onder 5 personen worden niet getoond.</span><span class="tag">Geregeld</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 8. LIVE DEMO (ref-a-scheider) ==========
+  Notities: demo met demo_geneeskunde_2026 ("Universiteit Middelland", fictief; 500 aanmelders, 166 gestart).
+  Route: demodata laden, Wat valt op, Selectiescores, Verschiltoets, Regressie, PDF downloaden; kort de config-wizard.
+-->
+<section class="slide s-groen" data-deel="Uitleg">
+  <div class="body">
+    <div class="split">
+      <div>
+        <span class="kicker">Live demo · 15 min</span>
+        <h1 style="max-width:13ch">Geneeskunde in twee rondes</h1>
+        <p class="lede" style="margin-top:clamp(14px,2vh,24px)">Fictieve opleiding, 500 kandidaten, twee selectierondes.</p>
+      </div>
+      <img class="illu" src="npuls/illustraties/laptop-dashboard.svg" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ========== 9. SCHEIDER DEEL 2 (ref-a-scheider) ==========
+  Notities: wie de tool niet heeft geïnstalleerd, schuift aan bij een ander koppel. CEDA loopt rond.
+-->
+<section class="slide s-oranje" data-deel="Aan de slag">
+  <div class="body">
+    <div class="split">
+      <div>
+        <span class="kicker">Deel 2 · Aan de slag</span>
+        <h1 style="max-width:13ch">Zelf aan de slag, in koppels</h1>
+        <p class="lede" style="margin-top:clamp(14px,2vh,24px)">Selectie-expert en dataprofessional samen achter één laptop.</p>
+      </div>
+      <img class="illu" src="npuls/illustraties/team-rond-idee.svg" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ========== 10. RONDE 1 (ref-a-werkvorm) ==========
+  Notities: 13:55-14:30. Antwoord voor begeleiders: in de Geneeskunde-demo voorspelt de collegetoets doorstroom.
+  De laatste rij is de feedback die we zoeken. Timer: T start/pauze, R reset.
+-->
+<section class="slide s-lgeel" data-deel="Aan de slag">
+  <div class="headrow">
+    <div class="slide-head">
+      <span class="kicker">In koppels · 35 min</span>
+      <h2>Ronde 1: vier vragen <span class="hl">aan de demodata</span></h2>
+    </div>
+    <div class="timer" data-min="35"><span class="t-display">35:00</span><button data-act="toggle">Start</button><button class="sec" data-act="reset" aria-label="Reset"><i class="fa-solid fa-rotate-left"></i></button></div>
+  </div>
+  <div class="body">
+    <div class="fills">
+      <div class="fill-row"><span class="lbl"><span class="ico blauw"><i class="fa-solid fa-magnifying-glass"></i></span>Wat valt op?</span><div class="field" contenteditable="true" data-key="r1-op" data-name="Wat valt op" data-ph="Welk onderdeel hangt het sterkst samen met doorstroom?"></div></div>
+      <div class="fill-row"><span class="lbl"><span class="ico groen"><i class="fa-solid fa-scale-balanced"></i></span>Klopt het?</span><div class="field" contenteditable="true" data-key="r1-klopt" data-name="Klopt het" data-ph="Zie je het terug in de Verschiltoets, ook na correctie?"></div></div>
+      <div class="fill-row"><span class="lbl"><span class="ico oranje"><i class="fa-solid fa-clone"></i></span>Overlap</span><div class="field" contenteditable="true" data-key="r1-overlap" data-name="Overlap" data-ph="Welke onderdelen meten volgens de Correlatie hetzelfde?"></div></div>
+      <div class="fill-row"><span class="lbl"><span class="ico blauw"><i class="fa-solid fa-layer-group"></i></span>Samen</span><div class="field" contenteditable="true" data-key="r1-samen" data-name="Samen" data-ph="Wat blijft over in de Regressie, en wat valt af?"></div></div>
+      <div class="fill-row"><span class="lbl"><span class="ico geel"><i class="fa-solid fa-circle-question"></i></span>Onduidelijk</span><div class="field" contenteditable="true" data-key="r1-onduidelijk" data-name="Onduidelijk" data-ph="Wat snapte je niet tijdens het klikken?"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 11. PAUZE ==========
+  Notities: 14:30-14:45. Tijd om de tool alsnog te installeren als dat niet lukte.
+-->
+<section class="slide s-roze" data-deel="Aan de slag">
+  <div class="body">
+    <span class="kicker">Pauze · 15 min</span>
+    <h1 style="max-width:16ch">Pauze, om 14:45 verder</h1>
+    <div class="timer" data-min="15" style="align-self:flex-start"><span class="t-display">15:00</span><button data-act="toggle">Start</button><button class="sec" data-act="reset" aria-label="Reset"><i class="fa-solid fa-rotate-left"></i></button></div>
+  </div>
+  <div class="deco bogen"></div>
+</section>
+
+<!-- ========== 12. LOTING ==========
+  Notities: vraag uit de uitnodigingsmail. Eerlijk antwoord: vergelijking van selectie- en lotingcohorten op
+  samenstelling en doorstroom zit niet in de huidige tool (wens bij doorontwikkeling, "cohorten vergelijken").
+  Laat deze groep in ronde 2 route B of C doen en vraag concreet welke vergelijking ze zouden willen.
+-->
+<section class="slide s-wit" data-deel="Aan de slag">
+  <div class="slide-head">
+    <span class="kicker">Loting</span>
+    <h2>Loting-opleidingen: <span class="hl">wat kan wel, wat nog niet</span></h2>
+  </div>
+  <div class="body">
+    <div class="split">
+      <ul class="ticks">
+        <li><i class="fa-solid fa-xmark" style="color:var(--npuls-oranje)"></i><span>Zonder selectiescores valt er niets te voorspellen: de tool heeft scores nodig.</span></li>
+        <li><i class="fa-solid fa-check" style="color:var(--npuls-groen)"></i><span>Het laatste selectiecohort kun je wel evalueren.</span></li>
+        <li><i class="fa-solid fa-xmark" style="color:var(--npuls-oranje)"></i><span>Cohorten vergelijken, selectie tegen loting, kan nog niet.</span></li>
+        <li><i class="fa-solid fa-comment" style="color:var(--npuls-blauw)"></i><span>Jullie input bepaalt of dat er komt: <strong>wat zou je willen zien?</strong></span></li>
+      </ul>
+      <img class="illu" src="npuls/illustraties/scan-vergrootglas.svg" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ========== 13. RONDE 2 (ref-a-opties) ==========
+  Notities: 14:45-15:20. Koppels met eigen data krijgen voorrang bij hulp: daar leren we het meest van
+  (kolomnamen, koppeling, formaat). Bron demo's: CLAUDE.md "Demo data".
+-->
+<section class="slide s-loranje" data-deel="Aan de slag">
+  <div class="headrow">
+    <div class="slide-head">
+      <span class="kicker">In koppels · 35 min</span>
+      <h2>Ronde 2: <span class="hl">kies je eigen route</span></h2>
+      <p class="sub">Eigen data is niet verplicht en blijft op je eigen laptop.</p>
+    </div>
+    <div class="timer" data-min="35"><span class="t-display">35:00</span><button data-act="toggle">Start</button><button class="sec" data-act="reset" aria-label="Reset"><i class="fa-solid fa-rotate-left"></i></button></div>
+  </div>
+  <div class="body">
+    <div class="grid g3">
+      <div class="card"><div class="ico blauw"><i class="fa-solid fa-database"></i></div><h3>A. Eigen data</h3><p>Selectiebestand, config en 1CijferHO; start met de config-wizard.</p></div>
+      <div class="card"><div class="ico groen"><i class="fa-solid fa-flask"></i></div><h3>B. Andere demo</h3><p>Farmacie-master (Leiden) of Psychologie-bachelor (Radboud).</p></div>
+      <div class="card"><div class="ico oranje"><i class="fa-solid fa-file-pdf"></i></div><h3>C. Rapport</h3><p>Download de PDF. Geschikt voor je selectiecommissie?</p></div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ========== 14. SCHEIDER DEEL 3 (ref-a-scheider) ==========
+  Notities: 15:20. Feedback eerst per koppel opschrijven, dan plenair.
+-->
+<section class="slide s-blauw" data-deel="Feedback">
+  <div class="body">
+    <div class="split">
+      <div>
+        <span class="kicker">Deel 3 · Feedback</span>
+        <h1 style="max-width:13ch">Wat werkt, en wat mist?</h1>
+        <p class="lede" style="margin-top:clamp(14px,2vh,24px)">Jullie feedback stuurt de doorontwikkeling.</p>
+      </div>
+      <img class="illu" src="npuls/illustraties/gesprek.svg" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ========== 15. FEEDBACK PER ROL (ref-a-werkvorm) ==========
+  Notities: 15:20-15:50. Eerst 10 min per koppel invullen, dan 20 min plenair ophalen. Iemand van CEDA notuleert
+  hier in het deck; alles gaat mee in het verslag (slide 16).
+-->
+<section class="slide s-lroze" data-deel="Feedback">
+  <div class="headrow">
+    <div class="slide-head">
+      <span class="kicker">Per koppel · 10 min, dan plenair</span>
+      <h2>Feedback per rol: <span class="hl">schrijf het op</span></h2>
+    </div>
+    <div class="timer" data-min="10"><span class="t-display">10:00</span><button data-act="toggle">Start</button><button class="sec" data-act="reset" aria-label="Reset"><i class="fa-solid fa-rotate-left"></i></button></div>
+  </div>
+  <div class="body">
+    <div class="grid g2">
+      <div class="card">
+        <h3>Selectie-expert</h3>
+        <div class="fills">
+          <div class="field" contenteditable="true" data-key="f-begrijpelijk" data-name="Begrijpelijk (selectie-expert)" data-ph="Begrijpelijk: snap je de uitkomsten zonder uitleg?"></div>
+          <div class="field" contenteditable="true" data-key="f-bruikbaar" data-name="Bruikbaar (selectie-expert)" data-ph="Bruikbaar: helpt dit bij keuzes over je selectie?"></div>
+          <div class="field" contenteditable="true" data-key="f-mist" data-name="Wat mist (selectie-expert)" data-ph="Wat mist: andere uitkomsten, zoals cijfers of diploma?"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Dataprofessional</h3>
+        <div class="fills">
+          <div class="field" contenteditable="true" data-key="f-installatie" data-name="Installatie (dataprofessional)" data-ph="Installatie: lukte het met de handleiding?"></div>
+          <div class="field" contenteditable="true" data-key="f-data" data-name="Data (dataprofessional)" data-ph="Data: past jullie selectiebestand in het formaat?"></div>
+          <div class="field" contenteditable="true" data-key="f-cho" data-name="1CijferHO (dataprofessional)" data-ph="1CijferHO: was de koppeling te doen?"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 16. VERVOLG (ref-a-werkvorm) ==========
+  Notities: 15:50-16:00. Doorontwikkelpunten uit het voorstel "Evaluatietool Selectie: het vervolg" (deel 1 en 2).
+  Noteer welke opleidingen verder willen. Download daarna het verslag (knop of toets D).
+  Vragen achteraf: Aslam Tanjung, CEDA.
+-->
+<section class="slide s-geel" data-deel="Feedback">
+  <div class="slide-head">
+    <span class="kicker">Vervolg</span>
+    <h2>Van feedback <span class="hl">naar de volgende versie</span></h2>
+    <p class="sub">We bundelen de punten en delen ze met de werkgroep. Op de lijst: vakresultaten als uitkomst, cohorten vergelijken, de kandidatenpool.</p>
+  </div>
+  <div class="body">
+    <div class="fills">
+      <div class="fill-row"><span class="lbl"><span class="ico blauw"><i class="fa-solid fa-hand"></i></span>Verder met eigen data</span><div class="field" contenteditable="true" data-key="v-verder" data-name="Opleidingen die verder willen met eigen data" data-ph="Opleiding, contactpersoon"></div></div>
+      <div class="fill-row"><span class="lbl"><span class="ico oranje"><i class="fa-solid fa-star"></i></span>Belangrijkste wens</span><div class="field" contenteditable="true" data-key="v-wens" data-name="Belangrijkste wens" data-ph="Wat moet er als eerste bij?"></div></div>
+    </div>
+    <div class="savebar">
+      <button class="savebtn" data-act="download"><i class="fa-solid fa-download"></i> Download verslag (.md)</button>
+      <span class="savestate"><i class="fa-solid fa-floppy-disk"></i> Wordt automatisch bewaard in deze browser</span>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- VASTE-SLIDES:START — optioneel blok (vaste-slides: ja in bron.md): Wie is CEDA, Wie zijn wij, Blijf in contact.
+     Wil je ze niet, verwijder dan alles tussen VASTE-SLIDES:START en VASTE-SLIDES:END en zet vaste-slides: nee. -->
+
+<!-- ========== V1. WIE IS CEDA (vast, tekst niet aanpassen) ========== -->
+<section class="slide s-wit lay-partner">
+  <div class="partner-paneel"><img class="npuls-logo groot" src="npuls/vormen/npuls-logo.svg" alt="Npuls"></div>
+  <div class="body">
+    <p class="label" style="color:var(--npuls-oranje)">Wie is CEDA</p>
+    <h2 style="color:var(--npuls-blauw);margin-top:.4em;max-width:16ch">Centre of Educational Data Analytics</h2>
+    <p class="lede" style="margin-top:.8em">Eén team binnen Npuls. Van ruwe data tot AI-toepassing, open source.</p>
+    <ul class="ceda-punten">
+      <li><span class="stip" style="background:var(--npuls-blauw)"></span>Data, analytics en generatieve AI in één keten</li>
+      <li><span class="stip" style="background:var(--npuls-oranje)"></span>Altijd in co-creatie met mbo, hbo en wo</li>
+      <li><span class="stip" style="background:var(--npuls-groen)"></span>Open source, voor elke instelling</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== V2. WIE ZIJN WIJ (vast; alleen de projectenlijst mag anders) ========== -->
+<section class="slide s-lblauw">
+  <div class="slide-head"><h2>Wie zijn wij</h2></div>
+  <div class="body"><div class="team">
+    <img class="foto" src="img/team-groep.png" alt="Groepsfoto van het CEDA-team">
+    <div class="projecten"><p class="lede">Diverse projecten, waaronder</p>
+      <p><strong>Instroomprognose</strong></p>
+      <p><strong>Staat van de Onderwijsinstelling</strong></p></div>
+  </div></div>
+</section>
+
+<!-- ========== V3. BLIJF IN CONTACT (vast, tekst niet aanpassen) ========== -->
+<section class="slide s-roze">
+  <img class="npuls-logo" src="npuls/vormen/npuls-logo.svg" alt="Npuls">
+  <div class="deco bogen"></div>
+  <div class="body contact-body">
+    <p class="label" style="color:var(--npuls-oranje)">Tot slot</p>
+    <h1 style="color:var(--npuls-blauw);margin-top:.3em">Blijf in contact</h1>
+    <p style="margin-top:.8em">Vragen, feedback of zin om mee te bouwen? We horen graag van je.</p>
+    <div class="grid g3" style="margin-top:clamp(20px,3.4vh,44px);width:min(100%,62vw)">
+      <a class="linkkaart" href="https://github.com/cedanl"><span class="pill blauw">GitHub</span><b>github.com/cedanl</b></a>
+      <a class="linkkaart" href="https://edu.nl/7b4yg"><span class="pill groen">Community</span><b>edu.nl/7b4yg</b></a>
+      <a class="linkkaart" href="mailto:ceda@surf.nl"><span class="pill oranje">Email</span><b>ceda@surf.nl</b></a>
+    </div>
+  </div>
+</section>
+
+<!-- VASTE-SLIDES:END -->
+
+<!-- ========== N. AFSLUITING (template: Einddia) ========== -->
+<section class="slide s-roze lay-eind">
+  <div class="tegels" aria-hidden="true">
+    <img class="tegel" src="npuls/vormen/tegel-pijl-oranje.svg" alt="">
+    <img class="tegel" src="npuls/vormen/tegel-cirkel-geel.svg" alt="">
+    <img class="tegel" src="npuls/vormen/tegel-doel-groen.svg" alt="">
+    <img class="tegel" src="npuls/vormen/tegel-ster-oranje.svg" alt="">
+    <img class="tegel" src="npuls/vormen/tegel-schakelaar-blauw.svg" alt="">
+    <img class="tegel" src="npuls/vormen/tegel-chevrons-zwart.svg" alt="">
+  </div>
+  <div class="body">
+    <img class="npuls-logo groot" src="npuls/vormen/npuls-logo.svg" alt="Npuls">
+    <p class="payoff">Onderwijs <strong>bewegen.</strong></p>
+  </div>
+  <img class="cc" src="npuls/vormen/cc-by-sa.svg" alt="Creative Commons BY-SA">
+</section>
+
+<!-- SLIDES:END -->
+
+</div><!-- /deck -->
+
+<div class="nav">
+  <div class="dots" id="dots"></div>
+  <div class="delen" id="delen"></div>
+  <div class="nav-right">
+    <span class="counter" id="counter"></span>
+    <button class="navbtn" id="prev" aria-label="Vorige slide"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="navbtn" id="next" aria-label="Volgende slide"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+</div>
+
+<!-- GSAP voor de animaties. Zonder internet laadt hij niet: dan staat alles direct stil in beeld. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+/* ============================================================
+   MENTIMETER — Share -> Participants -> Embed slides -> Copy code.
+   Alleen het stuk na src=" is nodig. Leeg laten = placeholder blijft staan.
+   Aparte Menti per slide: zet poll1, poll2, ... erbij.
+   ============================================================ */
+const MENTI = { url: '' };
+
+(function(){
+  /* bogen: pad uit het Npuls-template (Bogen), kleur via --boog */
+  const BOGEN='<svg viewBox="0 0 198.425 198.425" aria-hidden="true"><path d="M198.425 97.4007C148.43 101.505 108.256 144.383 103.222 198.425L106.877 198.425C111.886 146.568 150.437 105.454 198.425 101.368Z"/><path d="M198.425 49.9902C121.331 54.0228 58.2174 117.062 46.4388 198.425L50.1229 198.425C61.8583 119.251 123.34 57.9749 198.425 53.9562Z"/><path d="M198.425 0C99.9995 4.2638 18.6467 88.2546 0 198.425L3.70359 198.425C22.2677 90.4548 101.993 8.21808 198.425 3.96124Z"/></svg>';
+  document.querySelectorAll('.bogen:empty').forEach(b=>{b.innerHTML=BOGEN});
+
+  const slides=[...document.querySelectorAll('.slide')];
+  const dotsWrap=document.getElementById('dots');
+  const counter=document.getElementById('counter');
+  const nav=document.querySelector('.nav');
+  const brand=document.getElementById('brand');
+  let i=0;
+
+  slides.forEach((s,n)=>{
+    s.classList.remove('active');
+    const b=document.createElement('button');
+    b.className='dot';
+    b.setAttribute('aria-label','Slide '+(n+1));
+    b.addEventListener('click',()=>go(n));
+    dotsWrap.appendChild(b);
+  });
+  const dots=[...dotsWrap.children];
+  const pad=n=>String(n).padStart(2,'0');
+
+  /* DELEN — data-deel="Naam" op een slide. Volgorde = eerste keer genoemd.
+     s-deel als variant = de lichte kleur van dat deel. */
+  const DEELKLEUR=['s-lroze','s-lblauw','s-lgeel','s-lgroen','s-loranje'];
+  const delen=[...new Set(slides.map(s=>s.dataset.deel).filter(Boolean))];
+  const delenWrap=document.getElementById('delen');
+  slides.forEach(s=>{
+    if(!s.classList.contains('s-deel')) return;
+    const k=delen.indexOf(s.dataset.deel);
+    s.classList.replace('s-deel',DEELKLEUR[(k<0?0:k)%DEELKLEUR.length]);
+  });
+  delen.forEach(d=>{
+    const b=document.createElement('button');
+    b.textContent=d;
+    b.addEventListener('click',()=>go(slides.findIndex(s=>s.dataset.deel===d)));
+    delenWrap.appendChild(b);
+  });
+  nav.classList.toggle('met-delen',delen.length>0);
+
+  /* voortgang: segmenten uit data-fasen="v,v,n,x,-" */
+  document.querySelectorAll('.tr-rij[data-fasen]').forEach(r=>{
+    const naam=r.firstElementChild;
+    r.dataset.fasen.split(',').reverse().forEach(c=>{
+      const seg=document.createElement('div');
+      seg.className='seg '+({v:'af',n:'nu',x:'volgend'}[c.trim()]||'');
+      if(/^[vn]$/.test(c.trim())) seg.innerHTML='<i></i>';
+      naam.after(seg);
+    });
+  });
+
+  /* ANIMATIES (GSAP). Automatisch voor de vaste componenten; extra met
+     data-a (inschuiven), data-grow (balk groeit), data-pop (ploppen),
+     data-count (cijfer telt op; zet het eindgetal ook als tekst), data-draw (SVG-lijn tekent).
+     Uit bij print, PDF, QA (webdriver) en reduced motion. */
+  const STIL=!window.gsap||navigator.webdriver||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IN='[data-a],.slide-head,.grid>*,.steps>.step,.chain>*,.tr-groep,.tr-rij,.tl-rij,.vn-paneel,.vn-pijl,.les,tbody tr';
+  let anim=null;
+  function animeer(slide){
+    if(STIL) return;
+    if(anim) anim.revert();
+    anim=gsap.context(()=>{
+      const items=[...slide.querySelectorAll(IN)].filter(el=>!el.parentElement.closest('[data-a],.grid>*,.vn-paneel'));
+      if(items.length) gsap.from(items,{opacity:0,y:22,duration:.6,ease:'power3.out',stagger:.06,delay:.08,clearProps:'transform'});
+      const grow=slide.querySelectorAll('[data-grow],.seg i,.tl-balk');
+      if(grow.length) gsap.from(grow,{scaleX:0,duration:.6,ease:'power2.out',stagger:.03,delay:.35});
+      const pop=slide.querySelectorAll('[data-pop]');
+      if(pop.length) gsap.from(pop,{scale:0,duration:.5,ease:'back.out(2.2)',stagger:.09,delay:.7});
+      const nu=slide.querySelector('.tl-nu');
+      if(nu) gsap.from(nu,{opacity:0,duration:.5,delay:1});
+      slide.querySelectorAll('[data-count]').forEach(el=>{
+        const doel=el.dataset.count, dec=(doel.split('.')[1]||'').length, o={v:0};
+        const fmt=v=>v.toLocaleString('nl-NL',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+        gsap.to(o,{v:+doel,duration:1.5,ease:'power2.out',delay:.3,onUpdate:()=>{el.textContent=fmt(o.v)},onComplete:()=>{el.textContent=fmt(+doel)}});
+      });
+      slide.querySelectorAll('[data-draw]').forEach((p,k)=>{
+        const L=p.getTotalLength();
+        gsap.fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:1.4,ease:'power2.inOut',delay:.3+k*.2});
+      });
+    },slide);
+  }
+
+  // Mentimeter pas laden als de slide in beeld komt
+  function loadMenti(slide){
+    const key=slide.dataset.menti; if(!key) return;
+    const url=(MENTI[key]||MENTI.url||'').trim(); if(!url) return;
+    const slot=slide.querySelector('[data-menti-slot]');
+    if(!slot || slot.dataset.loaded) return;
+    const f=document.createElement('iframe');
+    f.src=url;
+    f.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation allow-popups allow-forms');
+    f.setAttribute('allow','fullscreen');
+    f.setAttribute('title','Mentimeter');
+    slot.innerHTML=''; slot.appendChild(f); slot.dataset.loaded='1';
+  }
+
+  function go(n){
+    if(n<0||n>=slides.length) return;
+    slides[i].classList.remove('active'); dots[i].classList.remove('on');
+    i=n;
+    slides[i].classList.add('active'); dots[i].classList.add('on');
+    counter.textContent=pad(i+1)+' / '+pad(slides.length);
+    loadMenti(slides[i]);
+    [...delenWrap.children].forEach(b=>b.classList.toggle('on',b.textContent===slides[i].dataset.deel));
+    nav.style.setProperty('--deel-acc',getComputedStyle(slides[i]).getPropertyValue('--accent'));
+    animeer(slides[i]);
+    // navigatie neemt de tekstkleur van de slide-variant over
+    const ink=getComputedStyle(slides[i]).color;
+    nav.style.color=ink; brand.style.color=ink;
+    // tegels linksonder (Einddia) of gekleurde band (Tussendia): navigatie schuift mee
+    nav.classList.toggle('na-tegels',slides[i].classList.contains('lay-eind'));
+    if(slides[i].classList.contains('lay-band')) nav.style.color=getComputedStyle(slides[i].querySelector('.band-l')||slides[i]).color;
+    brand.style.visibility=(i===0||slides[i].matches('.lay-blokken,.lay-band,.lay-partner'))?'hidden':''; // titelslide noemt het team al, en daar zitten de ringen
+    try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+  }
+
+  document.getElementById('next').addEventListener('click',()=>go(i+1));
+  document.getElementById('prev').addEventListener('click',()=>go(i-1));
+
+  document.addEventListener('keydown',e=>{
+    if(e.target && e.target.closest && e.target.closest('.menti-frame')) return;
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}
+    else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}
+    else if(e.key==='Home'){e.preventDefault();go(0)}
+    else if(e.key==='End'){e.preventDefault();go(slides.length-1)}
+    else if(e.key==='f'){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+  });
+
+  // klik buiten een Menti-kader: toetsenbord terug naar het deck
+  document.addEventListener('mousedown',e=>{
+    if(!(e.target.closest && e.target.closest('.menti-frame')) && document.activeElement && document.activeElement.tagName==='IFRAME'){
+      document.activeElement.blur(); window.focus();
+    }
+  });
+
+  let x0=null;
+  document.addEventListener('touchstart',e=>{x0=e.changedTouches[0].clientX},{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(x0===null)return;
+    const dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>55) go(dx<0?i+1:i-1);
+    x0=null;
+  },{passive:true});
+
+  window.addEventListener('hashchange',()=>{
+    const h=parseInt((location.hash||'').replace('#s',''),10);
+    if(Number.isFinite(h)&&h-1!==i) go(h-1);
+  });
+
+  const h=parseInt((location.hash||'').replace('#s',''),10);
+  go(Number.isFinite(h)&&h>0&&h<=slides.length?h-1:0);
+})();
+</script>
+<script data-bron="referentiedeck">
+/* uit referentiedeck A: timers (T start/pauze, R reset), invulvelden in localStorage, verslag (.md, toets D) */
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const active=()=>slides.find(s=>s.classList.contains('active'))||slides[0];
+  const st=new Map();
+  const tstate=el=>{if(!st.has(el))st.set(el,{left:+el.dataset.min*60,run:null});return st.get(el)};
+  function trender(el){
+    const s=tstate(el),full=+el.dataset.min*60;
+    el.querySelector('.t-display').textContent=Math.floor(s.left/60)+':'+String(s.left%60).padStart(2,'0');
+    el.querySelector('[data-act="toggle"]').textContent=s.run?'Pauze':(s.left===full?'Start':(s.left?'Verder':'Klaar'));
+    el.classList.toggle('done',s.left===0);
+  }
+  function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.15,c.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t+.3);o.start(c.currentTime+t);o.stop(c.currentTime+t+.3)})}catch(e){}}
+  function ttoggle(el){
+    const s=tstate(el);
+    if(s.run){clearInterval(s.run);s.run=null}
+    else if(s.left>0){s.run=setInterval(()=>{s.left=Math.max(0,s.left-1);if(!s.left){clearInterval(s.run);s.run=null;beep()}trender(el)},1000)}
+    trender(el);
+  }
+  function treset(el){const s=tstate(el);clearInterval(s.run);s.run=null;s.left=+el.dataset.min*60;trender(el)}
+  document.querySelectorAll('.timer').forEach(el=>{
+    trender(el);
+    el.querySelector('[data-act="toggle"]').addEventListener('click',()=>ttoggle(el));
+    el.querySelector('[data-act="reset"]').addEventListener('click',()=>treset(el));
+  });
+
+  const KEY='nvmo-testsessie-selectie-2026-12-07';
+  let data={};
+  try{data=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+  document.querySelectorAll('[data-key]').forEach(c=>{
+    if(data[c.dataset.key]) c.innerText=data[c.dataset.key];
+    c.addEventListener('input',()=>{data[c.dataset.key]=c.innerText.trim();save()});
+  });
+
+  const val=k=>(typeof data[k]==='string'?data[k]:'').trim();
+  const blok=(pre,kop)=>{const L=['## '+kop,''];document.querySelectorAll('.field[data-key^="'+pre+'"]').forEach(f=>L.push('- **'+f.dataset.name+'**: '+(val(f.dataset.key)||'_(leeg)_')));L.push('');return L};
+  function verslag(){
+    return ['# Testsessie selectie-evaluatietool · verslag','','NVMO-werkgroep selectie, CEDA en NKO · maandag 7 december 2026','',
+      ...blok('r1-','Ronde 1: demodata'),...blok('f-','Feedback per rol'),...blok('v-','Vervolg'),
+      '_Gedownload op '+new Date().toLocaleString('nl-NL')+'_',''].join('
+');
+  }
+  function download(){
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([verslag()],{type:'text/markdown'}));
+    a.download='2026-12-07-nvmo-testsessie-verslag.md';
+    document.body.appendChild(a);a.click();a.remove();
+  }
+  document.querySelectorAll('[data-act="download"]').forEach(b=>b.addEventListener('click',download));
+
+  window.addEventListener('keydown',e=>{
+    const t=e.target;
+    if(t&&t.isContentEditable){e.stopImmediatePropagation();if(e.key==='Escape')t.blur();return}
+    if(e.key==='d'||e.key==='D'){download();return}
+    const tm=active().querySelector('.timer');
+    if(!tm)return;
+    if(e.key==='t'||e.key==='T')ttoggle(tm);
+    else if(e.key==='r'||e.key==='R')treset(tm);
+  },true);
+})();
+</script>
+</body>
+</html>
