@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Evalueer je eigen selectie</title>
-<meta name="cedapress-bron" content="sha256:c92054501d154974">
+<meta name="cedapress-bron" content="sha256:748701beeeab957b">
 <meta name="cedapress-fancy" content="B">
 <!--
   cedapress HTML-frame (overgenomen uit clanna-frame v2: delen-navigatie, datacomponenten, GSAP-animaties) —
@@ -675,21 +675,24 @@ table.agenda td{padding:clamp(9px,1.3vh,18px) 1em}
 </section>
 
 <!-- ========== 5. VIER GROEPEN ==========
-  Notities: bron CLAUDE.md "The four groups". Doorstroom naar jaar 2 is retentie, geen studiesucces in brede zin:
+  Notities: bron CLAUDE.md "The four groups", gecontroleerd op de demo's. Bachelor: nooit "Diploma gehaald" (geen diplomakolom);
+  master: meestal geen "Naar jaar 2". Analyses vergelijken twee groepen: succes (jaar 2 of diploma) tegen gestart zonder vervolg;
+  "Niet gestart" is alleen een telling, ook wie niet te koppelen was. Diploma telt van sept startjaar tot sept erna.
+  Doorstroom naar jaar 2 is retentie, geen studiesucces in brede zin:
   herkansers tellen als doorgestroomd, switchers niet.
 -->
 <section class="slide s-lgroen" data-deel="Uitleg">
   <div class="slide-head">
     <span class="kicker">De uitkomst</span>
-    <h2>De tool deelt kandidaten in <span class="hl">vier groepen</span> in</h2>
+    <h2>Per opleiding zie je <span class="hl">drie van de vier groepen</span></h2>
     <p class="sub">De tool vergelijkt gestarte studenten met en zonder vervolg.</p>
   </div>
   <div class="body">
     <div class="grid g4">
-      <div class="card"><div class="ico geel"><i class="fa-solid fa-door-closed"></i></div><h3>Niet gestart</h3><p>Afgewezen of zelf niet begonnen.</p></div>
+      <div class="card"><div class="ico geel"><i class="fa-solid fa-door-closed"></i></div><h3>Niet gestart</h3><p>Afgewezen, niet begonnen of elders begonnen.</p></div>
       <div class="card"><div class="ico oranje"><i class="fa-solid fa-person-walking-arrow-right"></i></div><h3>Gestart, niet naar jaar 2</h3><p>Geen inschrijving in het jaar erna.</p></div>
-      <div class="card"><div class="ico groen"><i class="fa-solid fa-stairs"></i></div><h3>Naar jaar 2</h3><p>Ingeschreven in het tweede jaar.</p></div>
-      <div class="card"><div class="ico blauw"><i class="fa-solid fa-graduation-cap"></i></div><h3>Diploma gehaald</h3><p>Eenjarige master: diploma in het startjaar.</p></div>
+      <div class="card"><div class="ico groen"><i class="fa-solid fa-stairs"></i></div><h3>Naar jaar 2 (bachelor)</h3><p>Ingeschreven in het tweede jaar.</p></div>
+      <div class="card"><div class="ico blauw"><i class="fa-solid fa-graduation-cap"></i></div><h3>Diploma gehaald (master)</h3><p>Diploma binnen het eerste jaar.</p></div>
     </div>
   </div>
 </section>

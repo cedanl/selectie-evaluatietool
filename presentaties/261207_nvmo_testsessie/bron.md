@@ -41,16 +41,16 @@ label: HOE HET WERKT
 Notitie: lokaal, de gegevens blijven op je eigen laptop.
 Notes: ref-a-kaarten. Bron: README "Wat doet deze tool" en de deelnemersmail. Stap 3 is voor de dataprofessional het meeste werk.
 
-## Slide 4 — De tool deelt kandidaten in **vier groepen** in
+## Slide 4 — Per opleiding zie je **drie van de vier groepen**
 type: kaarten
 deel: Uitleg
 label: DE UITKOMST
-- Niet gestart: afgewezen of zelf niet begonnen.
+- Niet gestart: afgewezen, niet begonnen of elders begonnen.
 - Gestart, niet naar jaar 2: geen inschrijving in het jaar erna.
-- Naar jaar 2: ingeschreven in het tweede jaar.
-- Diploma gehaald: eenjarige master, diploma in het startjaar.
+- Naar jaar 2 (bachelor): ingeschreven in het tweede jaar.
+- Diploma gehaald (master): diploma binnen het eerste jaar.
 De tool vergelijkt gestarte studenten met en zonder vervolg.
-Notes: Bron: CLAUDE.md "The four groups". Doorstroom naar jaar 2 is retentie, geen studiesucces in brede zin: herkansers tellen als doorgestroomd, switchers niet.
+Notes: Bron: CLAUDE.md "The four groups", gecontroleerd op de demo's. Een bachelor heeft geen diplomakolom, dus nooit 'Diploma gehaald'; een master meestal geen 'Naar jaar 2'. De analyses vergelijken twee groepen: succes (jaar 2 of diploma) tegen gestart zonder vervolg; 'Niet gestart' is alleen een telling en omvat ook wie niet te koppelen was. Diploma telt van september van het startjaar tot september erna. Doorstroom naar jaar 2 is retentie, geen studiesucces in brede zin: herkansers tellen als doorgestroomd, switchers niet.
 
 ## Slide 5 — Elk tabblad beantwoordt **één vraag**
 type: tabel
