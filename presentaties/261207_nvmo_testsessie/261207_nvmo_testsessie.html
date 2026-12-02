@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Evalueer je eigen selectie</title>
-<meta name="cedapress-bron" content="sha256:b7453164928c7095">
+<meta name="cedapress-bron" content="sha256:c553dc9dd4c4e7bf">
 <meta name="cedapress-fancy" content="B">
 <!--
   cedapress HTML-frame (overgenomen uit clanna-frame v2: delen-navigatie, datacomponenten, GSAP-animaties) —
@@ -593,12 +593,13 @@ code.cmd{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:v
 /* leesvoorbeeld: nummer in de tabelkop dat verwijst naar de uitlegstap eronder */
 .leesnum{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--npuls-blauw);color:var(--npuls-wit);font-size:.85em;font-weight:600;letter-spacing:0;margin-right:.35em;vertical-align:middle}
 /* stap-voor-stap onthullen (data-reveal), met uitlichten van de bijbehorende tabelcel (data-wijst) */
-.reveal-aan [data-reveal]:not(.getoond){opacity:.12;filter:grayscale(1)}
+/* !important: de frame-animatie (gsap.from) zet inline opacity, die mag het dimmen niet opheffen */
+.reveal-aan [data-reveal]:not(.getoond){opacity:.12!important;filter:grayscale(1)}
 [data-reveal]{transition:opacity .45s ease,filter .45s ease}
 .reveal-aan [data-wijst]{transition:background .35s ease,color .35s ease}
 .reveal-aan td[data-wijst].uitgelicht{background:var(--npuls-geel)}
 .reveal-aan th[data-wijst].uitgelicht{opacity:1;color:var(--npuls-zwart)}
-@media print{.reveal-aan [data-reveal]{opacity:1!important;filter:none!important}}
+@media print{.reveal-aan [data-reveal]:not(.getoond){opacity:1!important;filter:none!important}}
 td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0 .5em}
 /* echte schermafbeelding van het dashboard, met kaders (positie in % van de afbeelding) */
 .scherm{position:relative;margin:0;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.18);background:var(--npuls-wit);line-height:0}
@@ -759,12 +760,14 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
         <figure class="scherm">
           <img src="img/dashboard_scoregroep.png" alt="Schermafbeelding van het tabblad Verschiltoets, tabel Aandeel Doorgestroomd per scoregroep. Omkaderd: de vier scoregroepen van de collegetoets, 76, 94, 98 en 93 procent.">
           <div class="kader" style="left:1.17%;top:74.52%;width:97.65%;height:23.37%"></div>
+          <div class="kader" style="left:86.75%;top:74.52%;width:12.08%;height:23.37%;border-color:var(--npuls-blauw);border-width:5px"></div>
         </figure>
         <div class="schermbron">Echte tool · tabblad <b>Verschiltoets</b>, onderaan: "Aandeel 'Doorgestroomd' per scoregroep" · fictieve demo Geneeskunde, 166 gestart</div>
       </div>
       <div class="card blauw takeaway" data-reveal="1">
-        <div class="stat"><span class="big-num" style="color:var(--npuls-geel)"><span data-count="12">12</span> van 18</span></div>
-        <p style="font-size:clamp(16px,1.6vw,30px);line-height:1.35;margin-top:.5em">studenten die stopten, zaten in de laagste groep.</p>
+        <div class="stat"><span class="big-num" style="color:var(--npuls-geel)"><span data-count="76">76</span>%</span></div>
+        <p style="font-size:clamp(16px,1.6vw,30px);line-height:1.35;margin-top:.5em">naar jaar 2 in de laagste groep. In de andere drie: 93 tot 98%.</p>
+        <p style="font-size:clamp(12px,1vw,18px);opacity:.8;margin-top:.8em">Kolom <b>Aandeel</b>, rijen Collegetoets</p>
       </div>
     </div>
   </div>
