@@ -68,29 +68,26 @@ label: HET DASHBOARD
 Notes: Bron: CLAUDE.md "Dashboard tabs". Plus een PDF-rapport met alles bij elkaar, om te delen met de selectiecommissie.
 
 ## Slide 6 — Hoger op de collegetoets, **vaker naar jaar 2**
-type: scorebalken
+type: image
 deel: Uitleg
 label: ZO LEES JE HET · 1/2
-- Laagste kwart (45-65): 76%
-- Tweede kwart (66-71): 94%
-- Derde kwart (72-80): 98%
-- Hoogste kwart (81-100): 93%
-Kaart: Van de 18 studenten die stopten, zaten er 12 in de laagste groep.
-Bron: tabblad Verschiltoets, "Aandeel per scoregroep" · fictieve demo Geneeskunde, 166 gestart.
-Notes: De kaart "12 van 18" verschijnt pas na een klik: eerst de balken laten lezen, dan de conclusie. Uitgewerkt voorbeeld vóór de demo, zodat de selectie-expert weet waar hij naar kijkt. Begin bij percentages, niet bij statistiek: dit is de tabel die een commissie direct kan lezen. Cijfers: retentie_per_scoregroep op demo_geneeskunde_2026 (148 doorgestroomd, 18 niet naar jaar 2; per groep 37/49, 33/35, 40/41, 38/41). Het patroon is geen rechte lijn: boven de laagste groep maakt de score weinig uit. Dat is typisch voor een drempel: de toets vangt vooral wie het niet redt. Demodata zijn fictief; het patroon is erin gelegd.
+image: img/dashboard_scoregroep.png
+alt: Schermafbeelding van het tabblad Verschiltoets, tabel Aandeel Doorgestroomd per scoregroep. Omkaderd: de vier scoregroepen van de collegetoets, 76, 94, 98 en 93 procent.
+caption: Echte tool · tabblad Verschiltoets, onderaan: "Aandeel 'Doorgestroomd' per scoregroep" · fictieve demo Geneeskunde, 166 gestart
+Kaart: 12 van 18 studenten die stopten, zaten in de laagste groep.
+Notes: Schermafbeelding van het echte dashboard (demo Geneeskunde geladen, tabblad Verschiltoets, naar beneden scrollen). Het kader staat om de vier rijen van de collegetoets: 45-65 → 76%, 66-71 → 94%, 72-80 → 98%, 81-100 → 93%. De kaart "12 van 18" verschijnt pas na een klik: eerst de percentages laten lezen, dan de conclusie. Begin bij percentages, niet bij statistiek: dit is de tabel die een commissie direct kan lezen. Cijfers: retentie_per_scoregroep op demo_geneeskunde_2026 (148 doorgestroomd, 18 niet naar jaar 2; per groep 37/49, 33/35, 40/41, 38/41). Het patroon is geen rechte lijn: boven de laagste groep maakt de score weinig uit, typisch voor een drempel. Demodata zijn fictief; het patroon is erin gelegd.
 
 ## Slide 7 — Is dat verschil **groter dan toeval?**
-type: tabel
+type: image
 deel: Uitleg
 label: ZO LEES JE HET · 2/2
-| Onderdeel | Effectgrootte | p (gecorrigeerd) |
-|---|---|---|
-| Collegetoets (proefstuderen) | +0,49 matig | 0,007 ** |
-| MMI-station ethisch redeneren | −0,27 zwak | 0,258 ns |
-1. Hoe groot? Doorstromer naast stopper: in 3 van de 4 paren scoort de doorstromer hoger.
-2. Toeval? Onder 0,05: zelden toeval, ook na correctie voor negen toetsen.
-3. ns: niet aangetoond. Niet hetzelfde als "werkt niet": er stopten maar 18 studenten.
-Notes: De drie uitlegstappen komen één voor één (pijl-rechts); bij elke stap licht de bijbehorende kolom in de tabel geel op. Zelfde tabblad, de tabel erboven. Kolomnamen zoals in de tool (vergelijk_succes_per_item, demo_geneeskunde_2026). Effectgrootte is de rank-biseriale correlatie r; de kans dat een willekeurige doorstromer hoger scoort dan een willekeurige stopper is (r+1)/2 = 0,745, dus ongeveer 3 van de 4. 95%-BI collegetoets +0,28 tot +0,69. De correctie is Benjamini-Hochberg over de negen items; de ruwe p is < 0,001. MMI ethisch: −0,27 betekent dat stoppers daar iets hóger scoorden, maar met 18 stoppers is dat niet aan te tonen (BI −0,56 tot +0,02). Bruggetje naar de volgende slide: geen verschil is geen afkeuring.
+image: img/dashboard_verschiltoets.png
+alt: Schermafbeelding van het tabblad Verschiltoets met de toetstabel. Collegetoets: effectgrootte +0,49 matig, p gecorrigeerd 0,007 met twee sterretjes. MMI-station ethisch redeneren: p gecorrigeerd 0,258 ns.
+caption: Echte tool · tabblad Verschiltoets, de tabel bovenaan · fictieve demo Geneeskunde (met de tabbalk erboven: img/dashboard_tabs.png)
+1. Effectgrootte. +0,49: in 3 van de 4 paren doorstromer-stopper scoort de doorstromer hoger.
+2. p (gecorrigeerd). 0,007 is onder 0,05: zelden toeval, ook na correctie.
+3. ns: niet aangetoond. Niet hetzelfde als "werkt niet": maar 18 stoppers.
+Notes: Schermafbeelding van het echte dashboard, bovenaan hetzelfde tabblad; het tabblad Verschiltoets is omkaderd. De drie uitlegstappen komen één voor één (pijl-rechts); bij elke stap licht het bijbehorende kader op in de schermafbeelding (1 Effectgrootte en Sterkte van de collegetoets, 2 p (gecorrigeerd) van de collegetoets, 3 ns bij MMI ethisch). Effectgrootte is de rank-biseriale correlatie r; de kans dat een willekeurige doorstromer hoger scoort dan een willekeurige stopper is (r+1)/2 = 0,745, dus ongeveer 3 van de 4. 95%-BI collegetoets +0,28 tot +0,69. De correctie is Benjamini-Hochberg over de negen items; de ruwe p is < 0,001. MMI ethisch: −0,27 betekent dat stoppers daar iets hóger scoorden, maar met 18 stoppers is dat niet aan te tonen (BI −0,56 tot +0,02). Bruggetje naar de volgende slide: geen verschil is geen afkeuring.
 
 ## Slide 8 — Geen verschil is **geen afkeuring**
 type: inzichten
