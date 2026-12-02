@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Evalueer je eigen selectie</title>
-<meta name="cedapress-bron" content="sha256:c553dc9dd4c4e7bf">
+<meta name="cedapress-bron" content="sha256:108c4d53dace2042">
 <meta name="cedapress-fancy" content="B">
 <!--
   cedapress HTML-frame (overgenomen uit clanna-frame v2: delen-navigatie, datacomponenten, GSAP-animaties) —
@@ -945,22 +945,23 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
 </section>
 
 <!-- ========== 12. LOTING ==========
-  Notities: vraag uit de uitnodigingsmail. Eerlijk antwoord: vergelijking van selectie- en lotingcohorten op
+  Notities: vraag uit de uitnodigingsmail. Eén regel: de tool evalueert een cohort met selectiescores; een opleiding
+  die van selectie naar loting ging kan dus alleen de selectiejaren evalueren. Eerlijk antwoord over vergelijken: vergelijking van selectie- en lotingcohorten op
   samenstelling en doorstroom zit niet in de huidige tool (wens bij doorontwikkeling, "cohorten vergelijken").
   Laat deze groep in ronde 2 route B of C doen en vraag concreet welke vergelijking ze zouden willen.
 -->
 <section class="slide s-wit" data-deel="Aan de slag">
   <div class="slide-head">
     <span class="kicker">Loting</span>
-    <h2>Loting-opleidingen: <span class="hl">wat kan wel, wat nog niet</span></h2>
+    <h2>Loting-opleidingen: <span class="hl">de tool werkt per selectiecohort</span></h2>
   </div>
   <div class="body">
     <div class="split">
       <ul class="ticks">
-        <li><i class="fa-solid fa-xmark" style="color:var(--npuls-oranje)"></i><span>Zonder selectiescores valt er niets te voorspellen: de tool heeft scores nodig.</span></li>
-        <li><i class="fa-solid fa-check" style="color:var(--npuls-groen)"></i><span>Het laatste selectiecohort kun je wel evalueren.</span></li>
-        <li><i class="fa-solid fa-xmark" style="color:var(--npuls-oranje)"></i><span>Cohorten vergelijken, selectie tegen loting, kan nog niet.</span></li>
-        <li><i class="fa-solid fa-comment" style="color:var(--npuls-blauw)"></i><span>Jullie input bepaalt of dat er komt: <strong>wat zou je willen zien?</strong></span></li>
+        <li><i class="fa-solid fa-check" style="color:var(--npuls-groen)"></i><span>Cohort dat via <strong>selectie</strong> binnenkwam: te evalueren met de selectiescores van toen.</span></li>
+        <li><i class="fa-solid fa-xmark" style="color:var(--npuls-oranje)"></i><span>Cohort dat via <strong>loting</strong> binnenkwam: geen scores, dus niets te evalueren.</span></li>
+        <li><i class="fa-solid fa-xmark" style="color:var(--npuls-oranje)"></i><span>Een selectiecohort naast een lotingcohort zetten: kan nog niet.</span></li>
+        <li><i class="fa-solid fa-comment" style="color:var(--npuls-blauw)"></i><span>Jullie input bepaalt of dat er komt: <strong>wat zou je willen vergelijken?</strong></span></li>
       </ul>
       <img class="illu" src="npuls/illustraties/scan-vergrootglas.svg" alt="">
     </div>

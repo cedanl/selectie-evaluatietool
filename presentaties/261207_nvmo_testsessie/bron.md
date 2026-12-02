@@ -152,15 +152,15 @@ deel: Aan de slag
 Timer 15 minuten.
 Notes: 14:30-14:45. Tijd om de tool alsnog te installeren als dat niet lukte.
 
-## Slide 15 — Loting-opleidingen: **wat kan wel, wat nog niet**
+## Slide 15 — Loting-opleidingen: **de tool werkt per selectiecohort**
 type: split
 deel: Aan de slag
 label: LOTING
-- Zonder selectiescores valt er niets te voorspellen: de tool heeft scores nodig.
-- Het laatste selectiecohort kun je wel evalueren.
-- Cohorten vergelijken, selectie tegen loting, kan nog niet.
-- Jullie input bepaalt of dat er komt: wat zou je willen zien?
-Notes: Vraag uit de uitnodigingsmail. Eerlijk antwoord: vergelijking van selectie- en lotingcohorten op samenstelling en doorstroom zit niet in de huidige tool (staat als wens bij doorontwikkeling, "cohorten vergelijken"). Laat deze groep in ronde 2 route B of C doen en vraag concreet welke vergelijking ze zouden willen.
+- Cohort dat via selectie binnenkwam: te evalueren met de selectiescores van toen.
+- Cohort dat via loting binnenkwam: geen scores, dus niets te evalueren.
+- Een selectiecohort naast een lotingcohort zetten: kan nog niet.
+- Jullie input bepaalt of dat er komt: wat zou je willen vergelijken?
+Notes: Vraag uit de uitnodigingsmail. Eén regel: de tool evalueert een cohort met selectiescores. Een opleiding die van selectie naar loting ging (of omgekeerd) kan dus alleen de selectiejaren evalueren. Eerlijk antwoord over vergelijken: vergelijking van selectie- en lotingcohorten op samenstelling en doorstroom zit niet in de huidige tool (staat als wens bij doorontwikkeling, "cohorten vergelijken"). Laat deze groep in ronde 2 route B of C doen en vraag concreet welke vergelijking ze zouden willen.
 
 ## Slide 16 — Ronde 2: **kies je eigen route**
 type: werkvorm
