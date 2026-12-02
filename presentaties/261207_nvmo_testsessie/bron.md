@@ -18,7 +18,7 @@ label: DOEL EN AGENDA
 Kicker: Doel en agenda · 180 min. Uitkomst: jullie hebben de tool zelf gebruikt, wij weten wat werkt en wat mist.
 - 13:00 Welkom en aanleiding · 15 min
 - 13:15 Uitleg en live demo · 40 min
-- 13:55 Ronde 1: demodata · 35 min
+- 13:55 Ronde 1: demodata en nabespreking · 35 min
 - 14:30 Pauze · 15 min
 - 14:45 Ronde 2: eigen route · 35 min
 - 15:20 Feedback · 30 min
@@ -58,6 +58,7 @@ deel: Uitleg
 label: HET DASHBOARD
 | Tabblad | Vraag |
 |---|---|
+| Introductie | Wat doet de tool, en hoe lees je hem? |
 | Wat valt op | Wat zijn de belangrijkste bevindingen? |
 | Selectiescores | Scoorden doorstromers hoger dan wie stopte? |
 | Demografie | Verschilt doorstroom naar geslacht en vooropleiding? |
@@ -110,32 +111,51 @@ Notes: ref-a-scheider (groen), illustratie laptop-dashboard. Demo met demo_genee
 ## Slide 10 — Zelf aan de slag, **in koppels**
 type: sectie
 deel: Aan de slag
-Deel 2. Selectie-expert en dataprofessional samen achter één laptop.
-Notes: ref-a-scheider (oranje), illustratie team-rond-idee. Wie de tool niet heeft geïnstalleerd, schuift aan bij een ander koppel. CEDA loopt rond.
+Deel 2. De dataprofessional bedient de tool, de selectie-expert leest mee en trekt de conclusie.
+Notes: ref-a-scheider (oranje), illustratie team-rond-idee. Rollen naar het voorbeeld van de DAIR-workshop (vaste rollen per koppel): zo blijft de selectie-expert aan het denken in plaats van aan het klikken. Elk koppel krijgt een geprint werkblad (werkblad.html, A4) voor de antwoorden; dat werkt voor elk aantal koppels. CEDA haalt de werkbladen aan het eind op. CEDA loopt rond.
 
-## Slide 11 — Ronde 1: vier vragen **aan de demodata**
+## Slide 11 — De tool openen: **drie stappen**
+type: stappen
+deel: Aan de slag
+label: OPSTARTEN
+1. Start: open PowerShell in de map van de tool en typ `uv run python app.py`.
+2. Open: wacht op "Running on…" en ga naar localhost:8050.
+3. Laad: kies bij "Nog geen eigen data?" de Demo Geneeskunde 2026 en klik Laden.
+Notitie: lukt het niet? Steek je hand op, of schuif aan bij een ander koppel.
+Notes: Bron: README "Stap 1. Installeren en de demo bekijken" en "Iets werkt niet". De eerste start duurt een paar minuten (uv haalt alles op). Veelvoorkomend: "uv wordt niet herkend" (PowerShell sluiten en opnieuw openen) en "port 8050 in use" (de tool draait al in een ander venster). Laat de deelnemers dit tijdens de demo al doen, zodat ronde 1 direct kan beginnen.
+
+## Slide 12 — Ronde 1: **de demodata verkennen**
 type: werkvorm
 deel: Aan de slag
-label: IN KOPPELS · 35 MIN
-Timer 35 minuten. Invulvelden:
+label: IN KOPPELS · 30 MIN
+Timer 30 minuten. Invulvelden (ook op het werkblad):
 - Wat valt op? Welk onderdeel hangt het sterkst samen met doorstroom?
 - Klopt het? Vind je dat terug in de Verschiltoets, ook na correctie?
 - Overlap: welke onderdelen meten volgens de Correlatie hetzelfde?
 - Samen: wat blijft over in de Regressie, en wat valt af?
 - Onduidelijk: wat snapte je niet tijdens het klikken?
-Notes: ref-a-werkvorm. 13:55-14:30. Antwoord voor begeleiders: in de Geneeskunde-demo voorspelt de collegetoets doorstroom. De laatste rij is de feedback die we zoeken.
+Notes: ref-a-werkvorm. 13:55-14:25, daarna 5 minuten nabespreken. Antwoord voor begeleiders: in de Geneeskunde-demo voorspelt de collegetoets doorstroom. De laatste rij is de feedback die we zoeken. Koppels schrijven op hun werkblad; deze velden zijn voor de notulist.
+
+## Slide 13 — Nabespreking: **de collegetoets springt eruit**
+type: kaarten
+deel: Aan de slag
+label: PLENAIR · 5 MIN
+- Wat zagen jullie? Twee koppels vertellen wat hun opviel.
+- Het antwoord: alleen de collegetoets verschilt ook na correctie.
+- Onduidelijk? Noem één ding dat je niet snapte.
+Notes: 14:25-14:30. Zelfde cijfers als de leesvoorbeelden (Verschiltoets: +0,49, p gecorrigeerd 0,007; alle andere onderdelen ns). Vraag eerst de koppels, onthul daarna het antwoord. Wat onduidelijk was, is directe feedback op de tool: notuleer het.
 
 ::: html
 Timer (T start/pauze, R reset) en invulvelden; antwoorden blijven in de browser en gaan mee in het verslag.
 :::
 
-## Slide 12 — Pauze, **om 14:45 verder**
+## Slide 14 — Pauze, **om 14:45 verder**
 type: statement
 deel: Aan de slag
 Timer 15 minuten.
 Notes: 14:30-14:45. Tijd om de tool alsnog te installeren als dat niet lukte.
 
-## Slide 13 — Loting-opleidingen: **wat kan wel, wat nog niet**
+## Slide 15 — Loting-opleidingen: **wat kan wel, wat nog niet**
 type: split
 deel: Aan de slag
 label: LOTING
@@ -145,24 +165,24 @@ label: LOTING
 - Jullie input bepaalt of dat er komt: wat zou je willen zien?
 Notes: Vraag uit de uitnodigingsmail. Eerlijk antwoord: vergelijking van selectie- en lotingcohorten op samenstelling en doorstroom zit niet in de huidige tool (staat als wens bij doorontwikkeling, "cohorten vergelijken"). Laat deze groep in ronde 2 route B of C doen en vraag concreet welke vergelijking ze zouden willen.
 
-## Slide 14 — Ronde 2: **kies je eigen route**
+## Slide 16 — Ronde 2: **kies je eigen route**
 type: werkvorm
 deel: Aan de slag
 label: IN KOPPELS · 35 MIN
 Timer 35 minuten.
-- A. Eigen data: selectiebestand, config en 1CijferHO; start met de config-wizard.
+- A. Eigen data: alleen als jullie 1CijferHO al gekoppeld is; start met de config-wizard.
 - B. Andere demo: Farmacie-master (Leiden) of Psychologie-bachelor (Radboud).
 - C. Rapport: download de PDF. Geschikt voor je selectiecommissie?
 Eigen data is niet verplicht en blijft op je eigen laptop.
-Notes: ref-a-opties. 14:45-15:20. Koppels met eigen data krijgen voorrang bij hulp: daar leren we het meest van (kolomnamen, koppeling, formaat). Bron demo's: CLAUDE.md "Demo data".
+Notes: ref-a-opties. 14:45-15:20. Route A kan alleen als het 1CijferHO-bestand vooraf met de BSN-vertaaltabel is omgezet (README stap 2); dat lukt niet in 35 minuten. Koppels met eigen data krijgen voorrang bij hulp: daar leren we het meest van (kolomnamen, koppeling, formaat). Bron demo's: CLAUDE.md "Demo data".
 
-## Slide 15 — Wat werkt, **en wat mist?**
+## Slide 17 — Wat werkt, **en wat mist?**
 type: sectie
 deel: Feedback
 Deel 3. Jullie feedback stuurt de doorontwikkeling.
 Notes: ref-a-scheider (blauw), illustratie gesprek. 15:20.
 
-## Slide 16 — Feedback per rol: **schrijf het op**
+## Slide 18 — Feedback per rol: **schrijf het op**
 type: werkvorm
 deel: Feedback
 label: PER KOPPEL · 10 MIN, DAN PLENAIR
@@ -175,7 +195,7 @@ Timer 10 minuten. Invulvelden:
 - 1CijferHO (dataprofessional): was de koppeling te doen?
 Notes: 15:20-15:50. Eerst 10 min per koppel invullen, dan 20 min plenair ophalen. Iemand van CEDA notuleert in dit deck.
 
-## Slide 17 — Van feedback **naar de volgende versie**
+## Slide 19 — Van feedback **naar de volgende versie**
 type: werkvorm
 deel: Feedback
 label: VERVOLG

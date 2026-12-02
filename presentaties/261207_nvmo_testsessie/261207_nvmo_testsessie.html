@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Evalueer je eigen selectie</title>
-<meta name="cedapress-bron" content="sha256:486c53181d829d86">
+<meta name="cedapress-bron" content="sha256:85b6245c9faa5a94">
 <meta name="cedapress-fancy" content="B">
 <!--
   cedapress HTML-frame (overgenomen uit clanna-frame v2: delen-navigatie, datacomponenten, GSAP-animaties) —
@@ -580,7 +580,8 @@ table.agenda td{padding:clamp(9px,1.3vh,18px) 1em}
 .field{background:var(--npuls-wit);border:2px dashed rgba(0,0,0,.2);border-radius:12px;padding:.55em .9em;font-size:clamp(13px,1.1vw,18px);line-height:1.45;outline:none;min-height:2.6em}
 .card .field{border-color:rgba(0,0,0,.14)}
 .field:focus{border:2px solid var(--npuls-blauw)}
-.field:empty::before{content:attr(data-ph);opacity:.45}
+.field:empty::before{content:attr(data-ph);opacity:.7}
+code.cmd{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--npuls-wit);border-radius:8px;padding:.1em .45em;white-space:nowrap}
 .fills{display:flex;flex-direction:column;gap:clamp(7px,1.1vh,14px)}
 .card .fills{margin-top:.6em}
 .fill-row{display:grid;grid-template-columns:minmax(200px,26%) 1fr;gap:1.2em;align-items:center}
@@ -639,7 +640,7 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
       <tbody>
         <tr><td><i class="swatch" style="background:var(--npuls-geel)"></i>&nbsp; 13:00</td><td><strong>Welkom en aanleiding</strong></td><td>15 min</td></tr>
         <tr><td><i class="swatch" style="background:var(--npuls-groen)"></i>&nbsp; 13:15</td><td><strong>Uitleg en live demo</strong></td><td>40 min</td></tr>
-        <tr><td><i class="swatch" style="background:var(--npuls-oranje)"></i>&nbsp; 13:55</td><td><strong>Ronde 1: demodata</strong></td><td>35 min</td></tr>
+        <tr><td><i class="swatch" style="background:var(--npuls-oranje)"></i>&nbsp; 13:55</td><td><strong>Ronde 1: demodata en nabespreking</strong></td><td>35 min</td></tr>
         <tr><td><i class="swatch" style="background:var(--npuls-roze)"></i>&nbsp; 14:30</td><td><strong>Pauze</strong></td><td>15 min</td></tr>
         <tr><td><i class="swatch" style="background:var(--npuls-oranje)"></i>&nbsp; 14:45</td><td><strong>Ronde 2: eigen route</strong></td><td>35 min</td></tr>
         <tr><td><i class="swatch" style="background:var(--npuls-blauw)"></i>&nbsp; 15:20</td><td><strong>Feedback</strong></td><td>30 min</td></tr>
@@ -719,6 +720,7 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
     <table>
       <thead><tr><th style="width:26%">Tabblad</th><th>Vraag</th></tr></thead>
       <tbody>
+        <tr><td><strong>Introductie</strong></td><td>Wat doet de tool, en hoe lees je hem?</td></tr>
         <tr><td><strong>Wat valt op</strong></td><td>Wat zijn de belangrijkste bevindingen?</td></tr>
         <tr><td><strong>Selectiescores</strong></td><td>Scoorden doorstromers hoger dan wie stopte?</td></tr>
         <tr><td><strong>Demografie</strong></td><td>Verschilt doorstroom naar geslacht en vooropleiding?</td></tr>
@@ -836,7 +838,9 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
 </section>
 
 <!-- ========== 9. SCHEIDER DEEL 2 (ref-a-scheider) ==========
-  Notities: wie de tool niet heeft geïnstalleerd, schuift aan bij een ander koppel. CEDA loopt rond.
+  Notities: rollen naar het voorbeeld van de DAIR-workshop (vaste rollen per koppel): zo blijft de selectie-expert aan
+  het denken in plaats van aan het klikken. Elk koppel krijgt een geprint werkblad (werkblad.html, A4) voor de
+  antwoorden; dat werkt voor elk aantal koppels. CEDA haalt de werkbladen aan het eind op. CEDA loopt rond.
 -->
 <section class="slide s-oranje" data-deel="Aan de slag">
   <div class="body">
@@ -844,24 +848,49 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
       <div>
         <span class="kicker">Deel 2 · Aan de slag</span>
         <h1 style="max-width:13ch">Zelf aan de slag, in koppels</h1>
-        <p class="lede" style="margin-top:clamp(14px,2vh,24px)">Selectie-expert en dataprofessional samen achter één laptop.</p>
+        <p class="lede" style="margin-top:clamp(14px,2vh,24px)">De dataprofessional bedient de tool, de selectie-expert leest mee en trekt de conclusie.</p>
       </div>
       <img class="illu" src="npuls/illustraties/team-rond-idee.svg" alt="">
     </div>
   </div>
 </section>
 
+<!-- ========== 10a. OPSTARTEN (stappen) ==========
+  Notities: bron README "Stap 1. Installeren en de demo bekijken" en "Iets werkt niet". De eerste start duurt een paar
+  minuten (uv haalt alles op). Veelvoorkomend: "uv wordt niet herkend" (PowerShell sluiten en opnieuw openen) en
+  "port 8050 in use" (de tool draait al in een ander venster). Laat de deelnemers dit tijdens de demo al doen, zodat
+  ronde 1 direct kan beginnen.
+-->
+<section class="slide s-lgroen" data-deel="Aan de slag">
+  <div class="slide-head">
+    <span class="kicker">Opstarten</span>
+    <h2>De tool openen: <span class="hl">drie stappen</span></h2>
+  </div>
+  <div class="body">
+    <div class="steps">
+      <div class="step"><span class="num" style="background:var(--npuls-blauw);color:var(--npuls-wit)">1</span>
+        <div><div class="step-t">Start</div><p>Open PowerShell in de map van de tool en typ <code class="cmd">uv run python app.py</code></p></div></div>
+      <div class="step"><span class="num" style="background:var(--npuls-blauw);color:var(--npuls-wit)">2</span>
+        <div><div class="step-t">Open</div><p>Wacht op <code class="cmd">Running on…</code> en ga naar <code class="cmd">localhost:8050</code></p></div></div>
+      <div class="step"><span class="num" style="background:var(--npuls-blauw);color:var(--npuls-wit)">3</span>
+        <div><div class="step-t">Laad</div><p>Kies bij <strong>Nog geen eigen data?</strong> de Demo Geneeskunde 2026 en klik <strong>Laden</strong>.</p></div></div>
+    </div>
+    <div class="notitie"><p><strong>Lukt het niet?</strong> Steek je hand op, of schuif aan bij een ander koppel.</p></div>
+  </div>
+</section>
+
 <!-- ========== 10. RONDE 1 (ref-a-werkvorm) ==========
-  Notities: 13:55-14:30. Antwoord voor begeleiders: in de Geneeskunde-demo voorspelt de collegetoets doorstroom.
-  De laatste rij is de feedback die we zoeken. Timer: T start/pauze, R reset.
+  Notities: 13:55-14:25, daarna 5 minuten nabespreken. Antwoord voor begeleiders: in de Geneeskunde-demo voorspelt de
+  collegetoets doorstroom. De laatste rij is de feedback die we zoeken. Koppels schrijven op hun werkblad; deze velden
+  zijn voor de notulist. Timer: T start/pauze, R reset.
 -->
 <section class="slide s-lgeel" data-deel="Aan de slag">
   <div class="headrow">
     <div class="slide-head">
-      <span class="kicker">In koppels · 35 min</span>
-      <h2>Ronde 1: vier vragen <span class="hl">aan de demodata</span></h2>
+      <span class="kicker">In koppels · 30 min</span>
+      <h2>Ronde 1: <span class="hl">de demodata verkennen</span></h2>
     </div>
-    <div class="timer" data-min="35"><span class="t-display">35:00</span><button data-act="toggle">Start</button><button class="sec" data-act="reset" aria-label="Reset"><i class="fa-solid fa-rotate-left"></i></button></div>
+    <div class="timer" data-min="30"><span class="t-display">30:00</span><button data-act="toggle">Start</button><button class="sec" data-act="reset" aria-label="Reset"><i class="fa-solid fa-rotate-left"></i></button></div>
   </div>
   <div class="body">
     <div class="fills">
@@ -870,6 +899,25 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
       <div class="fill-row"><span class="lbl"><span class="ico oranje"><i class="fa-solid fa-clone"></i></span>Overlap</span><div class="field" contenteditable="true" data-key="r1-overlap" data-name="Overlap" data-ph="Welke onderdelen meten volgens de Correlatie hetzelfde?"></div></div>
       <div class="fill-row"><span class="lbl"><span class="ico blauw"><i class="fa-solid fa-layer-group"></i></span>Samen</span><div class="field" contenteditable="true" data-key="r1-samen" data-name="Samen" data-ph="Wat blijft over in de Regressie, en wat valt af?"></div></div>
       <div class="fill-row"><span class="lbl"><span class="ico geel"><i class="fa-solid fa-circle-question"></i></span>Onduidelijk</span><div class="field" contenteditable="true" data-key="r1-onduidelijk" data-name="Onduidelijk" data-ph="Wat snapte je niet tijdens het klikken?"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 10b. NABESPREKING RONDE 1 (kaarten) ==========
+  Notities: 14:25-14:30. Zelfde cijfers als de leesvoorbeelden (Verschiltoets: +0,49, p gecorrigeerd 0,007; alle
+  andere onderdelen ns). Vraag eerst de koppels, onthul daarna het antwoord (kaart 2 verschijnt na een klik). Wat
+  onduidelijk was, is directe feedback op de tool: notuleer het.
+-->
+<section class="slide s-wit" data-deel="Aan de slag">
+  <div class="slide-head">
+    <span class="kicker">Plenair · 5 min</span>
+    <h2>Nabespreking: <span class="hl">de collegetoets springt eruit</span></h2>
+  </div>
+  <div class="body">
+    <div class="grid g3">
+      <div class="card lblauw"><div class="ico blauw"><i class="fa-solid fa-comments"></i></div><h3>Wat zagen jullie?</h3><p>Twee koppels vertellen wat hun opviel.</p></div>
+      <div class="card lgroen" data-reveal="1"><div class="ico groen"><i class="fa-solid fa-key"></i></div><h3>Het antwoord</h3><p>Alleen de collegetoets verschilt ook na correctie.</p></div>
+      <div class="card lgeel"><div class="ico geel"><i class="fa-solid fa-circle-question"></i></div><h3>Onduidelijk?</h3><p>Noem één ding dat je niet snapte.</p></div>
     </div>
   </div>
 </section>
@@ -910,7 +958,8 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
 </section>
 
 <!-- ========== 13. RONDE 2 (ref-a-opties) ==========
-  Notities: 14:45-15:20. Koppels met eigen data krijgen voorrang bij hulp: daar leren we het meest van
+  Notities: 14:45-15:20. Route A kan alleen als het 1CijferHO-bestand vooraf met de BSN-vertaaltabel is omgezet
+  (README stap 2); dat lukt niet in 35 minuten. Koppels met eigen data krijgen voorrang bij hulp: daar leren we het meest van
   (kolomnamen, koppeling, formaat). Bron demo's: CLAUDE.md "Demo data".
 -->
 <section class="slide s-loranje" data-deel="Aan de slag">
@@ -924,7 +973,7 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
   </div>
   <div class="body">
     <div class="grid g3">
-      <div class="card"><div class="ico blauw"><i class="fa-solid fa-database"></i></div><h3>A. Eigen data</h3><p>Selectiebestand, config en 1CijferHO; start met de config-wizard.</p></div>
+      <div class="card"><div class="ico blauw"><i class="fa-solid fa-database"></i></div><h3>A. Eigen data</h3><p>Alleen als jullie 1CijferHO al gekoppeld is; start met de config-wizard.</p></div>
       <div class="card"><div class="ico groen"><i class="fa-solid fa-flask"></i></div><h3>B. Andere demo</h3><p>Farmacie-master (Leiden) of Psychologie-bachelor (Radboud).</p></div>
       <div class="card"><div class="ico oranje"><i class="fa-solid fa-file-pdf"></i></div><h3>C. Rapport</h3><p>Download de PDF. Geschikt voor je selectiecommissie?</p></div>
     </div>
@@ -1255,6 +1304,9 @@ const MENTI = { url: '' };
 /* Stap voor stap: op een slide met [data-reveal] toont pijl-rechts/spatie/volgende eerst de volgende stap,
    pas daarna gaat het deck door. Uit bij QA (webdriver), print en reduced motion: dan staat alles direct. */
 (function(){
+  // invulvelden: naam en rol voor schermlezers
+  document.querySelectorAll('.field[contenteditable]').forEach(f=>{f.setAttribute('role','textbox');f.setAttribute('aria-multiline','true');f.setAttribute('aria-label',f.dataset.name+': '+(f.dataset.ph||''))});
+  document.querySelectorAll('.timer [data-act="toggle"]').forEach(b=>b.setAttribute('aria-label','Timer starten of pauzeren'));
   const UIT=navigator.webdriver||matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(UIT) return;
   document.documentElement.classList.add('reveal-aan');

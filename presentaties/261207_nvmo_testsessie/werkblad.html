@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werkblad · testsessie selectie-evaluatietool</title>
+<!-- Werkblad per koppel, A4 staand, twee pagina's. Printen: open in de browser, Ctrl+P, A4, marges standaard.
+     Kleuren en fonts uit het assetpakket (npuls/web/npuls.css); geen eigen hexcodes. -->
+<link rel="stylesheet" href="npuls/web/npuls.css">
+<style>
+@page{size:A4;margin:14mm 15mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--npuls-font-primary,system-ui,sans-serif);color:var(--npuls-zwart);font-size:10.5pt;line-height:1.35}
+.blad{max-width:180mm;margin:0 auto}
+.pagina{break-after:page}
+.pagina:last-child{break-after:auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--npuls-zwart);padding-bottom:3mm;margin-bottom:4mm}
+header h1{font-size:18pt;margin:0;line-height:1.1}
+header p{margin:0;font-size:9pt;opacity:.75;text-align:right}
+.opleiding{display:flex;gap:3mm;align-items:flex-end;margin-bottom:5mm;font-weight:600}
+.opleiding span.lijn{flex:1;border-bottom:1px solid var(--npuls-zwart);height:7mm}
+h2{display:flex;align-items:center;gap:3mm;font-size:12.5pt;margin:5mm 0 2.5mm}
+h2 .pil{font-size:8pt;letter-spacing:.06em;text-transform:uppercase;padding:1mm 3mm;border-radius:99px;background:var(--npuls-oranje)}
+h2 .pil.blauw{background:var(--npuls-blauw);color:var(--npuls-wit)}
+h2 .pil.groen{background:var(--npuls-groen)}
+.vraag{margin-bottom:2.5mm}
+.vraag b{display:block}
+.vraag .tab{font-weight:400;opacity:.75}
+.vak{border:1px solid rgba(0,0,0,.35);border-radius:3mm;height:17mm;margin-top:1mm}
+.vak.laag{height:13mm}
+.kolommen{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.kolommen h3{font-size:11pt;margin:0 0 2mm}
+.keuze{display:flex;flex-wrap:wrap;gap:2mm 5mm;margin:1mm 0 2mm}
+.keuze span::before{content:"";display:inline-block;width:3.6mm;height:3.6mm;border:1px solid var(--npuls-zwart);border-radius:1mm;margin-right:1.5mm;vertical-align:-.6mm}
+.hint{font-size:9pt;opacity:.75;margin:0 0 2mm}
+footer{margin-top:4mm;padding-top:2mm;border-top:1px solid rgba(0,0,0,.25);font-size:8.5pt;display:flex;justify-content:space-between}
+@media screen{body{background:var(--npuls-grijs,#eee);padding:10mm 0}.pagina{background:var(--npuls-wit);padding:14mm 15mm;margin:0 auto 10mm;max-width:210mm;min-height:297mm}}
+</style>
+</head>
+<body>
+<div class="blad">
+
+<section class="pagina">
+  <header>
+    <h1>Werkblad per koppel</h1>
+    <p>Testsessie selectie-evaluatietool<br>NVMO-werkgroep selectie · 7 december 2026</p>
+  </header>
+  <div class="opleiding">Opleiding en instelling <span class="lijn"></span></div>
+  <p class="hint">Rollen: de dataprofessional bedient de tool, de selectie-expert leest mee en trekt de conclusie.</p>
+
+  <h2><span class="pil">Ronde 1 · 30 min</span> De demodata verkennen (Demo Geneeskunde 2026)</h2>
+  <div class="vraag"><b>Wat valt op? <span class="tab">· tabblad Wat valt op</span></b>Welk onderdeel hangt het sterkst samen met doorstroom?<div class="vak"></div></div>
+  <div class="vraag"><b>Klopt het? <span class="tab">· tabblad Verschiltoets</span></b>Zie je het terug in de Verschiltoets, ook na correctie?<div class="vak"></div></div>
+  <div class="vraag"><b>Overlap <span class="tab">· tabblad Correlatie</span></b>Welke onderdelen meten volgens de Correlatie hetzelfde?<div class="vak"></div></div>
+  <div class="vraag"><b>Samen <span class="tab">· tabblad Regressie</span></b>Wat blijft over in de Regressie, en wat valt af?<div class="vak"></div></div>
+  <div class="vraag"><b>Onduidelijk</b>Wat snapte je niet tijdens het klikken?<div class="vak"></div></div>
+
+  <h2><span class="pil">Ronde 2 · 35 min</span> Jullie eigen route</h2>
+  <div class="keuze"><span>A. Eigen data</span><span>B. Andere demo</span><span>C. Rapport (PDF)</span></div>
+  <div class="vraag"><b>Wat lukte, en waar liepen jullie vast?</b><div class="vak"></div></div>
+
+  <footer><span>Lever dit werkblad aan het eind in bij CEDA.</span><span>Schrijf geen studentgegevens op.</span></footer>
+</section>
+
+<section class="pagina">
+  <header>
+    <h1>Feedback en vervolg</h1>
+    <p>Testsessie selectie-evaluatietool<br>NVMO-werkgroep selectie · 7 december 2026</p>
+  </header>
+
+  <h2><span class="pil blauw">Feedback · 10 min</span> Ieder vult de eigen kolom in</h2>
+  <div class="kolommen">
+    <div>
+      <h3>Selectie-expert</h3>
+      <div class="vraag"><b>Begrijpelijk</b>Snap je de uitkomsten zonder uitleg?<div class="vak"></div></div>
+      <div class="vraag"><b>Bruikbaar</b>Helpt dit bij keuzes over je selectie?<div class="vak"></div></div>
+      <div class="vraag"><b>Wat mist</b>Andere uitkomsten, zoals cijfers of diploma?<div class="vak"></div></div>
+    </div>
+    <div>
+      <h3>Dataprofessional</h3>
+      <div class="vraag"><b>Installatie</b>Lukte het met de handleiding?<div class="vak"></div></div>
+      <div class="vraag"><b>Data</b>Past jullie selectiebestand in het formaat?<div class="vak"></div></div>
+      <div class="vraag"><b>1CijferHO</b>Was de koppeling te doen?<div class="vak"></div></div>
+    </div>
+  </div>
+
+  <h2><span class="pil groen">Vervolg</span> Hoe verder?</h2>
+  <div class="vraag"><b>Willen jullie verder met je eigen data?</b>
+    <div class="keuze"><span>Nee</span><span>Misschien later</span><span>Ja, met hulp van CEDA</span><span>Ja, zelfstandig</span></div>
+  </div>
+  <div class="vraag"><b>Contactpersoon voor het vervolg</b> <span class="tab">(naam en e-mail, alleen als jullie verder willen)</span><div class="vak laag"></div></div>
+  <div class="vraag"><b>Belangrijkste wens</b>Wat moet er als eerste bij?<div class="vak laag"></div></div>
+
+  <footer><span>Lever dit werkblad aan het eind in bij CEDA.</span><span>Schrijf geen studentgegevens op.</span></footer>
+</section>
+
+</div>
+</body>
+</html>
