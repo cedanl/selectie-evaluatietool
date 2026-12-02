@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Evalueer je eigen selectie</title>
-<meta name="cedapress-bron" content="sha256:748701beeeab957b">
+<meta name="cedapress-bron" content="sha256:486c53181d829d86">
 <meta name="cedapress-fancy" content="B">
 <!--
   cedapress HTML-frame (overgenomen uit clanna-frame v2: delen-navigatie, datacomponenten, GSAP-animaties) —
@@ -589,6 +589,16 @@ table.agenda td{padding:clamp(9px,1.3vh,18px) 1em}
 .savebtn{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:clamp(13px,1.05vw,16px);padding:.75em 1.3em;border-radius:99px;background:var(--npuls-blauw);color:var(--npuls-geel)}
 .savestate{font-size:clamp(11px,.9vw,14px);opacity:.7}
 @media print{.savebar,.timer button{display:none}}
+/* leesvoorbeeld: nummer in de tabelkop dat verwijst naar de uitlegstap eronder */
+.leesnum{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--npuls-blauw);color:var(--npuls-wit);font-size:.85em;font-weight:600;letter-spacing:0;margin-right:.35em;vertical-align:middle}
+/* stap-voor-stap onthullen (data-reveal), met uitlichten van de bijbehorende tabelcel (data-wijst) */
+.reveal-aan [data-reveal]:not(.getoond){opacity:.12;filter:grayscale(1)}
+[data-reveal]{transition:opacity .45s ease,filter .45s ease}
+.reveal-aan [data-wijst]{transition:background .35s ease,color .35s ease}
+.reveal-aan td[data-wijst].uitgelicht{background:var(--npuls-geel)}
+.reveal-aan th[data-wijst].uitgelicht{opacity:1;color:var(--npuls-zwart)}
+@media print{.reveal-aan [data-reveal]{opacity:1!important;filter:none!important}}
+td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0 .5em}
 </style>
 </head>
 <body>
@@ -720,7 +730,76 @@ table.agenda td{padding:clamp(9px,1.3vh,18px) 1em}
   </div>
 </section>
 
-<!-- ========== 7. LEES VOORZICHTIG ==========
+<!-- ========== 7. ZO LEES JE HET 1/2: SCOREGROEPEN (scorebalken) ==========
+  Notities: uitgewerkt voorbeeld vóór de demo, zodat de selectie-expert weet waar hij naar kijkt. Begin bij
+  percentages, niet bij statistiek: dit is de tabel die een commissie direct kan lezen. Cijfers:
+  retentie_per_scoregroep op demo_geneeskunde_2026 (148 doorgestroomd, 18 niet naar jaar 2; per groep 37/49,
+  33/35, 40/41, 38/41). Het patroon is geen rechte lijn: boven de laagste groep maakt de score weinig uit. Dat is
+  typisch voor een drempel: de toets vangt vooral wie het niet redt. Demodata zijn fictief; het patroon is erin gelegd.
+-->
+<section class="slide s-lgeel" data-deel="Uitleg">
+  <div class="slide-head">
+    <span class="kicker">Zo lees je het · 1/2</span>
+    <h2>Hoger op de collegetoets, <span class="hl">vaker naar jaar 2</span></h2>
+  </div>
+  <div class="body">
+    <div class="split" style="grid-template-columns:1.7fr 1fr">
+      <div>
+        <div class="bars groot" role="img" aria-label="Aandeel naar jaar 2 per scoregroep: laagste kwart 76 procent, tweede kwart 94 procent, derde kwart 98 procent, hoogste kwart 93 procent.">
+          <div class="bar-row"><div class="bar-name">Laagste kwart <span class="tag">45–65</span></div>
+            <div class="bar-track"><div class="bar-fill" data-grow style="--w:76%;background:var(--npuls-oranje);transform-origin:left"></div></div><div class="bar-val">76%</div></div>
+          <div class="bar-row"><div class="bar-name">Tweede kwart <span class="tag">66–71</span></div>
+            <div class="bar-track"><div class="bar-fill" data-grow style="--w:94%;background:var(--npuls-groen);transform-origin:left"></div></div><div class="bar-val">94%</div></div>
+          <div class="bar-row"><div class="bar-name">Derde kwart <span class="tag">72–80</span></div>
+            <div class="bar-track"><div class="bar-fill" data-grow style="--w:98%;background:var(--npuls-groen);transform-origin:left"></div></div><div class="bar-val">98%</div></div>
+          <div class="bar-row"><div class="bar-name">Hoogste kwart <span class="tag">81–100</span></div>
+            <div class="bar-track"><div class="bar-fill" data-grow style="--w:93%;background:var(--npuls-groen);transform-origin:left"></div></div><div class="bar-val">93%</div></div>
+        </div>
+        <div class="chart-foot">
+          <span class="src" style="margin-left:0">Tabblad Verschiltoets, "Aandeel per scoregroep" · fictieve demo Geneeskunde, 166 gestart</span>
+        </div>
+      </div>
+      <div class="card blauw takeaway" data-reveal="1">
+        <div class="stat"><span class="big-num" style="color:var(--npuls-geel)"><span data-count="12">12</span> van 18</span></div>
+        <p style="font-size:clamp(16px,1.6vw,30px);line-height:1.35;margin-top:.5em">studenten die stopten, zaten in de laagste groep.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 8. ZO LEES JE HET 2/2: VERSCHILTOETS (tabel + stappen) ==========
+  Notities: zelfde tabblad, de tabel erboven. Kolomnamen zoals in de tool (vergelijk_succes_per_item,
+  demo_geneeskunde_2026). Effectgrootte is de rank-biseriale correlatie r; de kans dat een willekeurige doorstromer
+  hoger scoort dan een willekeurige stopper is (r+1)/2 = 0,745, dus ongeveer 3 van de 4. 95%-BI collegetoets
+  +0,28 tot +0,69. De correctie is Benjamini-Hochberg over de negen items; de ruwe p is < 0,001. MMI ethisch: −0,27
+  betekent dat stoppers daar iets hóger scoorden, maar met 18 stoppers is dat niet aan te tonen (BI −0,56 tot +0,02).
+  Bruggetje naar de volgende slide: geen verschil is geen afkeuring.
+-->
+<section class="slide s-lblauw" data-deel="Uitleg">
+  <div class="slide-head">
+    <span class="kicker">Zo lees je het · 2/2</span>
+    <h2>Is dat verschil <span class="hl">groter dan toeval?</span></h2>
+  </div>
+  <div class="body">
+    <table>
+      <thead><tr><th style="width:40%">Onderdeel</th><th data-wijst="1"><span class="leesnum">1</span> Effectgrootte</th><th data-wijst="2"><span class="leesnum">2</span> p (gecorrigeerd)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Collegetoets (proefstuderen)</strong></td><td data-wijst="1">+0,49 &nbsp;matig</td><td data-wijst="2">0,007 &nbsp;**</td></tr>
+        <tr><td><strong>MMI-station ethisch redeneren</strong></td><td>−0,27 &nbsp;zwak</td><td data-wijst="3">0,258 &nbsp;ns <span class="leesnum">3</span></td></tr>
+      </tbody>
+    </table>
+    <div class="steps kol" style="margin-top:clamp(14px,2.4vh,30px)">
+      <div class="step" data-reveal="1"><span class="num" style="background:var(--npuls-blauw);color:var(--npuls-wit)">1</span>
+        <div><div class="step-t">Hoe groot?</div><p>Doorstromer naast stopper: in 3 van de 4 paren scoort de doorstromer hoger.</p></div></div>
+      <div class="step" data-reveal="2"><span class="num" style="background:var(--npuls-blauw);color:var(--npuls-wit)">2</span>
+        <div><div class="step-t">Toeval?</div><p>Onder 0,05: zelden toeval, ook na correctie voor negen toetsen.</p></div></div>
+      <div class="step" data-reveal="3"><span class="num" style="background:var(--npuls-oranje)">3</span>
+        <div><div class="step-t">ns: niet aangetoond</div><p>Niet hetzelfde als "werkt niet": er stopten maar 18 studenten.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 9. LEES VOORZICHTIG ==========
   Notities: bron CLAUDE.md "Policy framing" en "Multiple testing". Voor de selectie-experts: een nulresultaat is geen
   reden om een onderdeel te schrappen. Bereiksbeperking is het grootste probleem bij elke selectie-evaluatie.
 -->
@@ -733,7 +812,7 @@ table.agenda td{padding:clamp(9px,1.3vh,18px) 1em}
     <div class="inzichten">
       <div class="inzicht"><div class="ico oranje"><i class="fa-solid fa-filter"></i></div><b>Bereik</b><span>Wie is afgewezen, heeft geen uitkomst. Dat drukt elk verband.</span><span class="tag">Let op</span></div>
       <div class="inzicht"><div class="ico oranje"><i class="fa-solid fa-users"></i></div><b>Klein</b><span>De tool toont het kleinste effect dat je kunt aantonen.</span><span class="tag">Let op</span></div>
-      <div class="inzicht"><div class="ico groen"><i class="fa-solid fa-list-check"></i></div><b>Toetsen</b><span>p-waarden gecorrigeerd met Benjamini-Hochberg.</span><span class="tag">Geregeld</span></div>
+      <div class="inzicht"><div class="ico groen"><i class="fa-solid fa-list-check"></i></div><b>Toetsen</b><span>De tool corrigeert voor toevalstreffers.</span><span class="tag">Geregeld</span></div>
       <div class="inzicht"><div class="ico groen"><i class="fa-solid fa-eye-slash"></i></div><b>Privacy</b><span>Groepen onder 5 personen worden niet getoond.</span><span class="tag">Geregeld</span></div>
     </div>
   </div>
@@ -1173,6 +1252,34 @@ const MENTI = { url: '' };
 })();
 </script>
 <script data-bron="referentiedeck">
+/* Stap voor stap: op een slide met [data-reveal] toont pijl-rechts/spatie/volgende eerst de volgende stap,
+   pas daarna gaat het deck door. Uit bij QA (webdriver), print en reduced motion: dan staat alles direct. */
+(function(){
+  const UIT=navigator.webdriver||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(UIT) return;
+  document.documentElement.classList.add('reveal-aan');
+  const actief=()=>document.querySelector('.slide.active');
+  function licht(s,k){s.querySelectorAll('[data-wijst]').forEach(x=>x.classList.toggle('uitgelicht',x.dataset.wijst===k))}
+  function volgende(e){
+    const s=actief(); if(!s) return;
+    const el=[...s.querySelectorAll('[data-reveal]')].find(x=>!x.classList.contains('getoond'));
+    if(!el) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    // de inschuifanimatie van het frame laat de gedimde opacity inline achter: weghalen
+    if(window.gsap) gsap.killTweensOf(el);
+    el.style.removeProperty('opacity');
+    el.classList.add('getoond'); licht(s,el.dataset.reveal);
+  }
+  window.addEventListener('keydown',e=>{
+    if(e.target.closest&&e.target.closest('[contenteditable],input,textarea,.menti-frame')) return;
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)) volgende(e);
+  },true);
+  document.getElementById('next').addEventListener('click',volgende,true);
+  // bij verlaten van de slide: terug naar de beginstand
+  new MutationObserver(ms=>ms.forEach(m=>{const s=m.target;
+    if(s.classList.contains('slide')&&!s.classList.contains('active')){s.querySelectorAll('.getoond').forEach(x=>x.classList.remove('getoond'));licht(s,null)}
+  })).observe(document.getElementById('deck'),{subtree:true,attributes:true,attributeFilter:['class']});
+})();
 /* uit referentiedeck A: timers (T start/pauze, R reset), invulvelden in localStorage, verslag (.md, toets D) */
 (function(){
   const slides=[...document.querySelectorAll('.slide')];
@@ -1213,8 +1320,7 @@ const MENTI = { url: '' };
   function verslag(){
     return ['# Testsessie selectie-evaluatietool · verslag','','NVMO-werkgroep selectie, CEDA en NKO · maandag 7 december 2026','',
       ...blok('r1-','Ronde 1: demodata'),...blok('f-','Feedback per rol'),...blok('v-','Vervolg'),
-      '_Gedownload op '+new Date().toLocaleString('nl-NL')+'_',''].join('
-');
+      '_Gedownload op '+new Date().toLocaleString('nl-NL')+'_',''].join('\n');
   }
   function download(){
     const a=document.createElement('a');
