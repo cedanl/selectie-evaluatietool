@@ -27,17 +27,17 @@ Kicker: Doel en agenda · 180 min. Uitkomst: jullie hebben de tool zelf gebruikt
 - 15:55 Afsluiting: wie gaat verder? · 5 min
 Notes: ref-a-agenda. Ruim de helft van de middag werken de deelnemers zelf. Koppel = selectie-expert + dataprofessional van dezelfde opleiding. Bron programma: uitnodigingsmail (inleiding, uitleg, aan de slag, feedback); tijden zijn een voorstel van CEDA. Het vervolg staat bewust vooraan: deelnemers weten dan de hele middag waar het heen kan, en aan het eind vragen we alleen nog wie verder wil.
 
-## Slide 2 — Voorspelt onze selectie **wie doorstroomt?**
-type: sectie
-deel: Uitleg
-Deel 1. Die vraag krijgt elke selecterende opleiding, en hij is lastig te beantwoorden.
-Notes: ref-a-scheider (groen), illustratie verrekijker. 13:00-13:10. Hier geeft de NVMO-werkgroep en ETHO de aanleiding. Daarna NKO, dan CEDA over het vervolg.
-
-## Slide 3 — Het woord aan **NKO**
+## Slide 2 — Het woord aan **NKO**
 type: sectie
 deel: Uitleg
 Nationaal Kennisinstituut Onderwijs. 10 min.
-Notes: ref-a-scheider (roze), illustratie presentator. 13:10-13:20. Moment voor NKO om te vertellen; inhoud door NKO zelf.
+Notes: ref-a-scheider (roze), illustratie presentator. 13:00-13:10 eerst de aanleiding door de NVMO-werkgroep en ETHO (bij de agenda). 13:10-13:20: Moment voor NKO om te vertellen; inhoud door NKO zelf.
+
+## Slide 3 — Voorspelt onze selectie **wie doorstroomt?**
+type: sectie
+deel: Uitleg
+Deel 1. Die vraag krijgt elke selecterende opleiding, en hij is lastig te beantwoorden.
+Notes: ref-a-scheider (groen), illustratie verrekijker. 13:20. CEDA neemt het over na NKO: de vraag van vandaag, daarna meteen het vervolg.
 
 ## Slide 4 — Na vandaag: **wie wil verder?**
 type: kaarten
