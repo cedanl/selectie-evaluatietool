@@ -102,8 +102,9 @@ Notes: Bron: CLAUDE.md "Policy framing" en "Multiple testing". Belangrijk voor d
 ## Slide 9 — Live demo: **Geneeskunde** in twee rondes
 type: sectie
 deel: Uitleg
-Fictieve opleiding, 500 kandidaten, twee selectierondes. 15 min.
-Notes: ref-a-scheider (groen), illustratie laptop-dashboard. Demo met demo_geneeskunde_2026 ("Universiteit Middelland", fictief; 500 aanmelders, 166 gestart). Route: demodata laden, Wat valt op, Selectiescores, Verschiltoets, Regressie, PDF downloaden; kort de config-wizard.
+Fictieve data, 500 kandidaten, twee selectierondes. 15 min.
+Opzet geïnspireerd op de selectie Geneeskunde van de VU, een cohort van jaren geleden.
+Notes: ref-a-scheider (groen), illustratie laptop-dashboard. Inspiratie: de opzet van de demo (twee rondes: eerst toetsen voor iedereen, dan MMI-stations voor wie doorgaat) komt van de selectie Geneeskunde van de VU, een cohort van jaren geleden. Alle namen, scores en uitkomsten zijn verzonnen; er zitten geen VU-gegevens in. Demo met demo_geneeskunde_2026 ("Universiteit Middelland", fictief; 500 aanmelders, 166 gestart). Route: demodata laden, Wat valt op, Selectiescores, Verschiltoets, Regressie, PDF downloaden; kort de config-wizard.
 
 ## Slide 10 — Zelf aan de slag, **in koppels**
 type: sectie
