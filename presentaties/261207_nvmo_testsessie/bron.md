@@ -112,7 +112,7 @@ Notes: ref-a-scheider (groen), illustratie laptop-dashboard. Demo met demo_genee
 type: sectie
 deel: Aan de slag
 Deel 2. De dataprofessional bedient de tool, de selectie-expert leest mee en trekt de conclusie.
-Notes: ref-a-scheider (oranje), illustratie team-rond-idee. Rollen naar het voorbeeld van de DAIR-workshop (vaste rollen per koppel): zo blijft de selectie-expert aan het denken in plaats van aan het klikken. Elk koppel krijgt een geprint werkblad (werkblad.html, A4) voor de antwoorden; dat werkt voor elk aantal koppels. CEDA haalt de werkbladen aan het eind op. CEDA loopt rond.
+Notes: ref-a-scheider (oranje), illustratie team-rond-idee. Rollen naar het voorbeeld van de DAIR-workshop (vaste rollen per koppel): zo blijft de selectie-expert aan het denken in plaats van aan het klikken. CEDA loopt rond.
 
 ## Slide 11 — De tool openen: **drie stappen**
 type: stappen
@@ -128,13 +128,13 @@ Notes: Bron: README "Stap 1. Installeren en de demo bekijken" en "Iets werkt nie
 type: werkvorm
 deel: Aan de slag
 label: IN KOPPELS · 30 MIN
-Timer 30 minuten. Invulvelden (ook op het werkblad):
+Timer 30 minuten. Invulvelden:
 - Wat valt op? Welk onderdeel hangt het sterkst samen met doorstroom?
 - Klopt het? Vind je dat terug in de Verschiltoets, ook na correctie?
 - Overlap: welke onderdelen meten volgens de Correlatie hetzelfde?
 - Samen: wat blijft over in de Regressie, en wat valt af?
 - Onduidelijk: wat snapte je niet tijdens het klikken?
-Notes: ref-a-werkvorm. 13:55-14:25, daarna 5 minuten nabespreken. Antwoord voor begeleiders: in de Geneeskunde-demo voorspelt de collegetoets doorstroom. De laatste rij is de feedback die we zoeken. Koppels schrijven op hun werkblad; deze velden zijn voor de notulist.
+Notes: ref-a-werkvorm. 13:55-14:25, daarna 5 minuten nabespreken. Antwoord voor begeleiders: in de Geneeskunde-demo voorspelt de collegetoets doorstroom. De laatste rij is de feedback die we zoeken.
 
 ## Slide 13 — Nabespreking: **de collegetoets springt eruit**
 type: kaarten
