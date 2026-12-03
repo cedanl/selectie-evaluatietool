@@ -19,8 +19,8 @@ Kicker: Doel en agenda · 180 min. Uitkomst: jullie hebben de tool zelf gebruikt
 - 13:00 Welkom en aanleiding (NVMO-werkgroep, ETHO) · 10 min
 - 13:10 NKO · 10 min
 - 13:20 CEDA: het vervolg en uitleg van de tool · 45 min
-- 14:05 Ronde 1: demodata en nabespreking · 35 min
-- 14:40 Pauze · 15 min
+- 14:05 Ronde 1: demodata en nabespreking · 25 min
+- 14:30 Pauze · 25 min
 - 14:55 Ronde 2: eigen route · 35 min
 - 15:30 Feedback · 25 min
 - 15:55 Afsluiting: wie gaat verder? · 5 min
@@ -159,14 +159,14 @@ Notes: Bron: README "Stap 1. Installeren en de demo bekijken" en "Iets werkt nie
 ## Slide 16 — Ronde 1: **de demodata verkennen**
 type: werkvorm
 deel: Aan de slag
-label: IN KOPPELS · 30 MIN
-Timer 30 minuten. Invulvelden:
+label: IN KOPPELS · 20 MIN
+Timer 20 minuten. Invulvelden:
 - Wat valt op? Welk onderdeel hangt het sterkst samen met doorstroom?
 - Klopt het? Vind je dat terug in de Verschiltoets, ook na correctie?
 - Overlap: welke onderdelen meten volgens de Correlatie hetzelfde?
 - Samen: wat blijft over in de Regressie, en wat valt af?
 - Onduidelijk: wat snapte je niet tijdens het klikken?
-Notes: ref-a-werkvorm. 14:05-14:35, daarna 5 minuten nabespreken. Antwoord voor begeleiders: in de Geneeskunde-demo voorspelt de collegetoets doorstroom. De laatste rij is de feedback die we zoeken.
+Notes: ref-a-werkvorm. 14:05-14:25, daarna 5 minuten nabespreken. Antwoord voor begeleiders: in de Geneeskunde-demo voorspelt de collegetoets doorstroom. De laatste rij is de feedback die we zoeken.
 
 ## Slide 17 — Nabespreking: **de collegetoets springt eruit**
 type: kaarten
@@ -175,7 +175,7 @@ label: PLENAIR · 5 MIN
 - Wat zagen jullie? Twee koppels vertellen wat hun opviel.
 - Het antwoord: alleen de collegetoets verschilt ook na correctie.
 - Onduidelijk? Noem één ding dat je niet snapte.
-Notes: 14:35-14:40. Zelfde cijfers als de leesvoorbeelden (Verschiltoets: +0,49, p gecorrigeerd 0,007; alle andere onderdelen ns). Vraag eerst de koppels, onthul daarna het antwoord. Wat onduidelijk was, is directe feedback op de tool: notuleer het.
+Notes: 14:25-14:30. Zelfde cijfers als de leesvoorbeelden (Verschiltoets: +0,49, p gecorrigeerd 0,007; alle andere onderdelen ns). Vraag eerst de koppels, onthul daarna het antwoord. Wat onduidelijk was, is directe feedback op de tool: notuleer het.
 
 ::: html
 Timer (T start/pauze, R reset) en invulvelden; antwoorden blijven in de browser en gaan mee in het verslag.
@@ -184,8 +184,8 @@ Timer (T start/pauze, R reset) en invulvelden; antwoorden blijven in de browser 
 ## Slide 18 — Pauze, **om 14:55 verder**
 type: statement
 deel: Aan de slag
-Timer 15 minuten.
-Notes: 14:40-14:55. Tijd om de tool alsnog te installeren als dat niet lukte.
+Timer 25 minuten.
+Notes: 14:30-14:55. Bewust een lange pauze: tijd om bij te praten en om de tool alsnog te installeren als dat niet lukte.
 
 ## Slide 19 — Loting-opleidingen: **de tool werkt per selectiecohort**
 type: split
