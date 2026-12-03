@@ -37,7 +37,7 @@ Notes: ref-a-scheider (roze), illustratie presentator. 13:00-13:10 eerst de aanl
 type: sectie
 deel: Uitleg
 Deel 1. Die vraag krijgt elke selecterende opleiding, en hij is lastig te beantwoorden.
-Notes: ref-a-scheider (groen), illustratie verrekijker. 13:20. CEDA neemt het over na NKO: de vraag van vandaag, daarna meteen het vervolg.
+Notes: ref-a-scheider (groen), illustratie verrekijker. CEDA heeft zich net voorgesteld (vaste slides Wie is CEDA en Wie zijn wij, direct na NKO om 13:20); nu de vraag van vandaag, daarna meteen het vervolg.
 
 ## Slide 4 — Na vandaag: **wie wil verder?**
 type: kaarten
@@ -130,17 +130,26 @@ deel: Aan de slag
 Deel 2. De dataprofessional bedient de tool, de selectie-expert leest mee en trekt de conclusie.
 Notes: ref-a-scheider (oranje), illustratie team-rond-idee. Rollen naar het voorbeeld van de DAIR-workshop (vaste rollen per koppel): zo blijft de selectie-expert aan het denken in plaats van aan het klikken. CEDA loopt rond.
 
-## Slide 13 — De tool openen: **drie stappen**
+## Slide 13 — Eerst installeren: **twee stappen**
+type: stappen
+deel: Aan de slag
+label: EENMALIG INSTALLEREN
+1. Installeer uv: open PowerShell en plak `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`. Sluit het venster daarna.
+2. Download: download de ZIP van github.com/cedanl/selectie-evaluatietool (groene knop Code) en pak hem uit. Met git: `git clone`.
+Notitie: al gedaan? Ga direct door naar opstarten.
+Notes: Eenmalig; liefst vooraf, anders tijdens de demo. Bron README "Stap 1". Mac: uv via Terminal met curl -LsSf https://astral.sh/uv/install.sh | sh, dan cd naar de map.
+
+## Slide 14 — De tool openen: **drie stappen**
 type: stappen
 deel: Aan de slag
 label: OPSTARTEN
-1. Start: open PowerShell in de map van de tool en typ `uv run python app.py`.
+1. Start: open de map, typ `powershell` in de adresbalk en daarna `uv run python app.py`.
 2. Open: wacht op "Running on…" en ga naar localhost:8050.
 3. Laad: kies bij "Nog geen eigen data?" de Demo Geneeskunde 2026 en klik Laden.
 Notitie: lukt het niet? Steek je hand op, of schuif aan bij een ander koppel.
 Notes: Bron: README "Stap 1. Installeren en de demo bekijken" en "Iets werkt niet". De eerste start duurt een paar minuten (uv haalt alles op). Veelvoorkomend: "uv wordt niet herkend" (PowerShell sluiten en opnieuw openen) en "port 8050 in use" (de tool draait al in een ander venster). Laat de deelnemers dit tijdens de demo al doen, zodat ronde 1 direct kan beginnen.
 
-## Slide 14 — Ronde 1: **de demodata verkennen**
+## Slide 15 — Ronde 1: **de demodata verkennen**
 type: werkvorm
 deel: Aan de slag
 label: IN KOPPELS · 30 MIN
@@ -152,7 +161,7 @@ Timer 30 minuten. Invulvelden:
 - Onduidelijk: wat snapte je niet tijdens het klikken?
 Notes: ref-a-werkvorm. 14:05-14:35, daarna 5 minuten nabespreken. Antwoord voor begeleiders: in de Geneeskunde-demo voorspelt de collegetoets doorstroom. De laatste rij is de feedback die we zoeken.
 
-## Slide 15 — Nabespreking: **de collegetoets springt eruit**
+## Slide 16 — Nabespreking: **de collegetoets springt eruit**
 type: kaarten
 deel: Aan de slag
 label: PLENAIR · 5 MIN
@@ -165,13 +174,13 @@ Notes: 14:35-14:40. Zelfde cijfers als de leesvoorbeelden (Verschiltoets: +0,49,
 Timer (T start/pauze, R reset) en invulvelden; antwoorden blijven in de browser en gaan mee in het verslag.
 :::
 
-## Slide 16 — Pauze, **om 14:55 verder**
+## Slide 17 — Pauze, **om 14:55 verder**
 type: statement
 deel: Aan de slag
 Timer 15 minuten.
 Notes: 14:40-14:55. Tijd om de tool alsnog te installeren als dat niet lukte.
 
-## Slide 17 — Loting-opleidingen: **de tool werkt per selectiecohort**
+## Slide 18 — Loting-opleidingen: **de tool werkt per selectiecohort**
 type: split
 deel: Aan de slag
 label: LOTING
@@ -181,7 +190,7 @@ label: LOTING
 - Jullie input bepaalt of dat er komt: wat zou je willen vergelijken?
 Notes: Vraag uit de uitnodigingsmail. Eén regel: de tool evalueert een cohort met selectiescores. Een opleiding die van selectie naar loting ging (of omgekeerd) kan dus alleen de selectiejaren evalueren. Eerlijk antwoord over vergelijken: vergelijking van selectie- en lotingcohorten op samenstelling en doorstroom zit niet in de huidige tool (staat als wens bij doorontwikkeling, "cohorten vergelijken"). Laat deze groep in ronde 2 route B of C doen en vraag concreet welke vergelijking ze zouden willen.
 
-## Slide 18 — Ronde 2: **kies je eigen route**
+## Slide 19 — Ronde 2: **kies je eigen route**
 type: werkvorm
 deel: Aan de slag
 label: IN KOPPELS · 35 MIN
@@ -192,13 +201,13 @@ Timer 35 minuten.
 Eigen data is niet verplicht en blijft op je eigen laptop.
 Notes: ref-a-opties. 14:55-15:30. Route A kan alleen als het 1CijferHO-bestand vooraf met de BSN-vertaaltabel is omgezet (README stap 2); dat lukt niet in 35 minuten. Koppels met eigen data krijgen voorrang bij hulp: daar leren we het meest van (kolomnamen, koppeling, formaat). Bron demo's: CLAUDE.md "Demo data".
 
-## Slide 19 — Wat werkt, **en wat mist?**
+## Slide 20 — Wat werkt, **en wat mist?**
 type: sectie
 deel: Feedback
 Deel 3. Jullie feedback stuurt de doorontwikkeling.
 Notes: ref-a-scheider (blauw), illustratie gesprek. 15:30.
 
-## Slide 20 — Feedback per rol: **schrijf het op**
+## Slide 21 — Feedback per rol: **schrijf het op**
 type: werkvorm
 deel: Feedback
 label: PER KOPPEL · 10 MIN, DAN PLENAIR
@@ -211,7 +220,7 @@ Timer 10 minuten. Invulvelden:
 - 1CijferHO (dataprofessional): was de koppeling te doen?
 Notes: 15:30-15:55. Eerst 10 min per koppel invullen, dan 15 min plenair ophalen. Iemand van CEDA notuleert in dit deck.
 
-## Slide 21 — Afsluiting: **wie gaat verder?**
+## Slide 22 — Afsluiting: **wie gaat verder?**
 type: werkvorm
 deel: Feedback
 label: VERVOLG · 5 MIN

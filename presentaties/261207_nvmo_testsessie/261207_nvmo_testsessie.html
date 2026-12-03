@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Evalueer je eigen selectie</title>
-<meta name="cedapress-bron" content="sha256:b5ff2414dfe4ba49">
+<meta name="cedapress-bron" content="sha256:400bbb1fe9e1753b">
 <meta name="cedapress-fancy" content="B">
 <!--
   cedapress HTML-frame (overgenomen uit clanna-frame v2: delen-navigatie, datacomponenten, GSAP-animaties) —
@@ -679,8 +679,35 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
   </div>
 </section>
 
+<!-- CEDA-introductie: vaste slides Wie is CEDA en Wie zijn wij, direct na het NKO-moment (13:20). -->
+<!-- ========== V1. WIE IS CEDA (vast, tekst niet aanpassen) ========== -->
+<section class="slide s-wit lay-partner" data-deel="Uitleg">
+  <div class="partner-paneel"><img class="npuls-logo groot" src="npuls/vormen/npuls-logo.svg" alt="Npuls"></div>
+  <div class="body">
+    <p class="label" style="color:var(--npuls-oranje)">Wie is CEDA</p>
+    <h2 style="color:var(--npuls-blauw);margin-top:.4em;max-width:16ch">Centre of Educational Data Analytics</h2>
+    <p class="lede" style="margin-top:.8em">Eén team binnen Npuls. Van ruwe data tot AI-toepassing, open source.</p>
+    <ul class="ceda-punten">
+      <li><span class="stip" style="background:var(--npuls-blauw)"></span>Data, analytics en generatieve AI in één keten</li>
+      <li><span class="stip" style="background:var(--npuls-oranje)"></span>Altijd in co-creatie met mbo, hbo en wo</li>
+      <li><span class="stip" style="background:var(--npuls-groen)"></span>Open source, voor elke instelling</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== V2. WIE ZIJN WIJ (vast; alleen de projectenlijst mag anders) ========== -->
+<section class="slide s-lblauw" data-deel="Uitleg">
+  <div class="slide-head"><h2>Wie zijn wij</h2></div>
+  <div class="body"><div class="team">
+    <img class="foto" src="img/team-groep.png" alt="Groepsfoto van het CEDA-team">
+    <div class="projecten"><p class="lede">Diverse projecten, waaronder</p>
+      <p><strong>Instroomprognose</strong></p>
+      <p><strong>Staat van de Onderwijsinstelling</strong></p></div>
+  </div></div>
+</section>
+
 <!-- ========== 3. SCHEIDER DEEL 1 (ref-a-scheider) ==========
-  Notities: 13:20. CEDA neemt het over na NKO: de vraag van vandaag, daarna meteen het vervolg.
+  Notities: CEDA heeft zich net voorgesteld; nu de vraag van vandaag, daarna meteen het vervolg.
 -->
 <section class="slide s-groen" data-deel="Uitleg">
   <div class="body">
@@ -909,6 +936,26 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
   </div>
 </section>
 
+<!-- ========== 10a0. INSTALLEREN (stappen) ==========
+  Notities: eenmalig; liefst vooraf, anders tijdens de demo. Bron README "Stap 1".
+  Mac: uv via Terminal met curl -LsSf https://astral.sh/uv/install.sh | sh, dan cd naar de map.
+-->
+<section class="slide s-lgroen" data-deel="Aan de slag">
+  <div class="slide-head">
+    <span class="kicker">Eenmalig installeren</span>
+    <h2>Eerst installeren: <span class="hl">twee stappen</span></h2>
+  </div>
+  <div class="body">
+    <div class="steps">
+      <div class="step"><span class="num" style="background:var(--npuls-blauw);color:var(--npuls-wit)">1</span>
+        <div><div class="step-t">Installeer uv</div><p>Open PowerShell en plak <code class="cmd">powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>. Sluit het venster daarna.</p></div></div>
+      <div class="step"><span class="num" style="background:var(--npuls-blauw);color:var(--npuls-wit)">2</span>
+        <div><div class="step-t">Download</div><p>Download de ZIP van <code class="cmd">github.com/cedanl/selectie-evaluatietool</code> (groene knop Code) en pak hem uit. Met git: <code class="cmd">git clone</code>.</p></div></div>
+    </div>
+    <div class="notitie"><p><strong>Al gedaan?</strong> Ga direct door naar opstarten.</p></div>
+  </div>
+</section>
+
 <!-- ========== 10a. OPSTARTEN (stappen) ==========
   Notities: bron README "Stap 1. Installeren en de demo bekijken" en "Iets werkt niet". De eerste start duurt een paar
   minuten (uv haalt alles op). Veelvoorkomend: "uv wordt niet herkend" (PowerShell sluiten en opnieuw openen) en
@@ -923,7 +970,7 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
   <div class="body">
     <div class="steps">
       <div class="step"><span class="num" style="background:var(--npuls-blauw);color:var(--npuls-wit)">1</span>
-        <div><div class="step-t">Start</div><p>Open PowerShell in de map van de tool en typ <code class="cmd">uv run python app.py</code></p></div></div>
+        <div><div class="step-t">Start</div><p>Open de map, typ <code class="cmd">powershell</code> in de adresbalk en daarna <code class="cmd">uv run python app.py</code></p></div></div>
       <div class="step"><span class="num" style="background:var(--npuls-blauw);color:var(--npuls-wit)">2</span>
         <div><div class="step-t">Open</div><p>Wacht op <code class="cmd">Running on…</code> en ga naar <code class="cmd">localhost:8050</code></p></div></div>
       <div class="step"><span class="num" style="background:var(--npuls-blauw);color:var(--npuls-wit)">3</span>
@@ -1114,32 +1161,6 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
 
 <!-- VASTE-SLIDES:START — optioneel blok (vaste-slides: ja in bron.md): Wie is CEDA, Wie zijn wij, Blijf in contact.
      Wil je ze niet, verwijder dan alles tussen VASTE-SLIDES:START en VASTE-SLIDES:END en zet vaste-slides: nee. -->
-
-<!-- ========== V1. WIE IS CEDA (vast, tekst niet aanpassen) ========== -->
-<section class="slide s-wit lay-partner">
-  <div class="partner-paneel"><img class="npuls-logo groot" src="npuls/vormen/npuls-logo.svg" alt="Npuls"></div>
-  <div class="body">
-    <p class="label" style="color:var(--npuls-oranje)">Wie is CEDA</p>
-    <h2 style="color:var(--npuls-blauw);margin-top:.4em;max-width:16ch">Centre of Educational Data Analytics</h2>
-    <p class="lede" style="margin-top:.8em">Eén team binnen Npuls. Van ruwe data tot AI-toepassing, open source.</p>
-    <ul class="ceda-punten">
-      <li><span class="stip" style="background:var(--npuls-blauw)"></span>Data, analytics en generatieve AI in één keten</li>
-      <li><span class="stip" style="background:var(--npuls-oranje)"></span>Altijd in co-creatie met mbo, hbo en wo</li>
-      <li><span class="stip" style="background:var(--npuls-groen)"></span>Open source, voor elke instelling</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ========== V2. WIE ZIJN WIJ (vast; alleen de projectenlijst mag anders) ========== -->
-<section class="slide s-lblauw">
-  <div class="slide-head"><h2>Wie zijn wij</h2></div>
-  <div class="body"><div class="team">
-    <img class="foto" src="img/team-groep.png" alt="Groepsfoto van het CEDA-team">
-    <div class="projecten"><p class="lede">Diverse projecten, waaronder</p>
-      <p><strong>Instroomprognose</strong></p>
-      <p><strong>Staat van de Onderwijsinstelling</strong></p></div>
-  </div></div>
-</section>
 
 <!-- ========== V3. BLIJF IN CONTACT (vast, tekst niet aanpassen) ========== -->
 <section class="slide s-roze">
