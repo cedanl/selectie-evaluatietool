@@ -36,7 +36,7 @@ Notes: ref-a-scheider (roze), illustratie presentator. 13:00-13:10 eerst de aanl
 type: sectie
 deel: Uitleg
 Deel 1. Die vraag krijgt elke selecterende opleiding, en hij is lastig te beantwoorden.
-Notes: ref-a-scheider (groen), illustratie verrekijker. CEDA heeft zich net voorgesteld (vaste slides Wie is CEDA en Wie zijn wij, direct na NKO om 13:20); nu de vraag van vandaag, daarna meteen het vervolg.
+Notes: ref-a-scheider (groen), illustratie verrekijker. 13:20, na NKO. Start van deel 1 en het CEDA-blok: de vraag van vandaag; daarna stelt CEDA zich voor (vaste slides Wie is CEDA en Wie zijn wij), dan het vervolg.
 
 ## Slide 4 — Na vandaag: **wie wil verder?**
 type: kaarten
@@ -46,7 +46,7 @@ label: CEDA · HET VERVOLG
 - Doorontwikkeling: onder andere vakresultaten als uitkomst, cohorten vergelijken, kandidatenpool.
 - Jullie feedback: we bundelen de punten en delen ze met de werkgroep.
 Denk er vandaag over na: aan het eind vragen we wie verder wil.
-Notes: Begin van het CEDA-blok (13:20-14:05: vervolg, uitleg, eventueel demo). CEDA leidt het vervolg vooraf in, zodat deelnemers tijdens het werken al kunnen nadenken of hun opleiding verder wil. Doorontwikkelpunten uit het voorstel "Evaluatietool Selectie: het vervolg" (deel 1 en 2). Peil kort de interesse (handen omhoog); de namen halen we aan het eind op.
+Notes: Begin van het CEDA-blok (13:20-14:05: vervolg en uitleg; geen live demo). CEDA leidt het vervolg vooraf in, zodat deelnemers tijdens het werken al kunnen nadenken of hun opleiding verder wil. Doorontwikkelpunten uit het voorstel "Evaluatietool Selectie: het vervolg" (deel 1 en 2). Peil kort de interesse (handen omhoog); de namen halen we aan het eind op.
 
 ## Slide 5 — Drie bestanden erin, **een dashboard eruit**
 type: kaarten
@@ -124,12 +124,12 @@ label: VERWACHTINGEN
 - Dit kan (nog) niet: Loting: zonder selectiescores valt er niets te evalueren; Selectie- en lotingcohorten of meerdere jaren vergelijken; Andere uitkomsten, zoals cijfers of vakresultaten; Iets zeggen over afgewezen kandidaten: zij hebben geen uitkomst.
 Notes: Verwachtingen managen. Bron: CLAUDE.md (data flow, de vier groepen, policy framing) en de doorontwikkelpunten. Loting komt in de middag terug bij de lotingslide. Cohorten vergelijken en vakresultaten staan op de lijst voor doorontwikkeling. Data blijft lokaal: de tool draait op de eigen laptop, er gaat niets naar CEDA.
 
-## Slide 12 — Live demo: **Geneeskunde** in twee rondes
+## Slide 12 — Jullie demodata: **Geneeskunde** in twee rondes
 type: sectie
 deel: Uitleg
-Fictieve data, 500 kandidaten, twee selectierondes. 15 min.
-Opzet geïnspireerd op de selectie Geneeskunde van de VU, een cohort van jaren geleden.
-Notes: Waarschijnlijk overslaan: deelnemers gaan meteen zelf aan de slag. ref-a-scheider (groen), illustratie laptop-dashboard. Inspiratie: de opzet van de demo (twee rondes: eerst toetsen voor iedereen, dan MMI-stations voor wie doorgaat) komt van de selectie Geneeskunde van de VU, een cohort van jaren geleden. Alle namen, scores en uitkomsten zijn verzonnen; er zitten geen VU-gegevens in. Demo met demo_geneeskunde_2026 ("Universiteit Middelland", fictief; 500 aanmelders, 166 gestart). Route: demodata laden, Wat valt op, Selectiescores, Verschiltoets, Regressie, PDF downloaden; kort de config-wizard.
+Fictief: 500 kandidaten. Ronde 1 toetsen voor iedereen, ronde 2 drie MMI-stations voor wie doorgaat.
+Opzet geïnspireerd op de selectie Geneeskunde van de VU, een cohort van jaren geleden. Hier klikken jullie straks zelf doorheen.
+Notes: Geen live demo; deelnemers klikken er in ronde 1 zelf doorheen. Kondig hier alleen de dataset aan. ref-a-scheider (groen), illustratie laptop-dashboard. demo_geneeskunde_2026 ("Universiteit Middelland", fictief; 500 aanmelders, 260 door naar ronde 2, 166 gestart). Inspiratie: de opzet (twee rondes: eerst toetsen voor iedereen, dan MMI-stations voor wie doorgaat) komt van de selectie Geneeskunde van de VU, een cohort van jaren geleden. Alle namen, scores en uitkomsten zijn verzonnen; er zitten geen VU-gegevens in.
 
 ## Slide 13 — Zelf aan de slag, **in koppels**
 type: sectie
@@ -144,7 +144,7 @@ label: EENMALIG INSTALLEREN
 1. Installeer uv: open PowerShell en plak `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`. Sluit het venster daarna.
 2. Download: download de ZIP van github.com/cedanl/selectie-evaluatietool (groene knop Code) en pak hem uit. Met git: `git clone`.
 Notitie: al gedaan? Ga direct door naar opstarten.
-Notes: Eenmalig; liefst vooraf, anders tijdens de demo. Bron README "Stap 1". Mac: uv via Terminal met curl -LsSf https://astral.sh/uv/install.sh | sh, dan cd naar de map.
+Notes: Eenmalig; liefst vooraf, anders tijdens de uitleg. Bron README "Stap 1". Mac: uv via Terminal met curl -LsSf https://astral.sh/uv/install.sh | sh, dan cd naar de map.
 
 ## Slide 15 — De tool openen: **drie stappen**
 type: stappen
@@ -154,7 +154,7 @@ label: OPSTARTEN
 2. Open: wacht op "Running on…" en ga naar localhost:8050.
 3. Laad: kies bij "Nog geen eigen data?" de Demo Geneeskunde 2026 en klik Laden.
 Notitie: lukt het niet? Steek je hand op, of schuif aan bij een ander koppel.
-Notes: Bron: README "Stap 1. Installeren en de demo bekijken" en "Iets werkt niet". De eerste start duurt een paar minuten (uv haalt alles op). Veelvoorkomend: "uv wordt niet herkend" (PowerShell sluiten en opnieuw openen) en "port 8050 in use" (de tool draait al in een ander venster). Laat de deelnemers dit tijdens de demo al doen, zodat ronde 1 direct kan beginnen.
+Notes: Bron: README "Stap 1. Installeren en de demo bekijken" en "Iets werkt niet". De eerste start duurt een paar minuten (uv haalt alles op). Veelvoorkomend: "uv wordt niet herkend" (PowerShell sluiten en opnieuw openen) en "port 8050 in use" (de tool draait al in een ander venster). Laat de deelnemers dit tijdens de uitleg al doen, zodat ronde 1 direct kan beginnen.
 
 ## Slide 16 — Ronde 1: **de demodata verkennen**
 type: werkvorm

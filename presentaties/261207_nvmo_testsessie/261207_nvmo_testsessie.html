@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Evalueer je eigen selectie</title>
-<meta name="cedapress-bron" content="sha256:cef279fa439014ad">
+<meta name="cedapress-bron" content="sha256:957c770d151228f3">
 <meta name="cedapress-fancy" content="B">
 <!--
   cedapress HTML-frame (overgenomen uit clanna-frame v2: delen-navigatie, datacomponenten, GSAP-animaties) —
@@ -608,6 +608,21 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
 .kader .leesnum{position:absolute;top:50%;left:.25em;transform:translateY(-50%);margin:0;font-size:clamp(11px,.9vw,18px);line-height:1}
 .reveal-aan .kader[data-wijst]{opacity:0;transition:opacity .35s ease}
 .reveal-aan .kader[data-wijst].uitgelicht{opacity:1;background:rgba(255,213,0,.22)}
+/* flow: bestanden erin, dashboard eruit (slide drie bestanden) */
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1.15fr;align-items:stretch;gap:clamp(8px,1vw,18px)}
+.flow .blok{border-radius:16px;padding:clamp(14px,1.6vw,28px);display:flex;flex-direction:column;gap:.45em;border:3px solid var(--npuls-blauw);background:var(--npuls-wit)}
+.flow .blok .ico{margin-bottom:.2em}
+.flow .blok b{font-size:clamp(16px,1.45vw,28px);line-height:1.15}
+.flow .blok span{font-size:clamp(13px,1.05vw,20px);line-height:1.35}
+.flow .op{align-self:center;font-size:clamp(22px,2.4vw,46px);font-weight:700;color:var(--npuls-blauw)}
+.flow .uit{background:var(--npuls-blauw);color:var(--npuls-wit);border-color:var(--npuls-blauw);justify-content:center}
+@media (max-width:900px){.flow{grid-template-columns:1fr}.flow .op{justify-self:center;transform:rotate(90deg)}}
+/* vervolg: genummerde lijst naast illustratie */
+.punten{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(12px,2vh,26px)}
+.punten li{display:grid;grid-template-columns:auto 1fr;gap:.25em 1em;align-items:baseline}
+.punten .nr{grid-row:span 2;min-width:1.1em;font-size:clamp(28px,3.2vw,60px);font-weight:700;line-height:1;color:var(--npuls-blauw)}
+.punten b{font-size:clamp(17px,1.6vw,30px)}
+.punten span{font-size:clamp(14px,1.15vw,22px);line-height:1.35}
 .schermbron{font-size:clamp(12px,1vw,18px);opacity:.7;margin-top:.6em;line-height:1.3}
 @media print{.reveal-aan .kader[data-wijst]{opacity:1!important}}
 </style>
@@ -678,7 +693,23 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
   </div>
 </section>
 
-<!-- CEDA-introductie: vaste slides Wie is CEDA en Wie zijn wij, direct na het NKO-moment (13:20). -->
+<!-- ========== 3. SCHEIDER DEEL 1 (ref-a-scheider) ==========
+  Notities: 13:20, na NKO. Start van deel 1 en het CEDA-blok: de vraag van vandaag; daarna stelt CEDA zich voor.
+-->
+<section class="slide s-groen" data-deel="Uitleg">
+  <div class="body">
+    <div class="split">
+      <div>
+        <span class="kicker">Deel 1 · Uitleg</span>
+        <h1 style="max-width:13ch">Voorspelt onze selectie wie doorstroomt?</h1>
+        <p class="lede" style="margin-top:clamp(14px,2vh,24px)">Die vraag krijgt elke selecterende opleiding, en hij is lastig te beantwoorden.</p>
+      </div>
+      <img class="illu" src="npuls/illustraties/verrekijker.svg" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- CEDA-introductie: vaste slides Wie is CEDA en Wie zijn wij, na de tussenslide van deel 1. -->
 <!-- ========== V1. WIE IS CEDA (vast, tekst niet aanpassen) ========== -->
 <section class="slide s-wit lay-partner" data-deel="Uitleg">
   <div class="partner-paneel"><img class="npuls-logo groot" src="npuls/vormen/npuls-logo.svg" alt="Npuls"></div>
@@ -705,37 +736,24 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
   </div></div>
 </section>
 
-<!-- ========== 3. SCHEIDER DEEL 1 (ref-a-scheider) ==========
-  Notities: CEDA heeft zich net voorgesteld; nu de vraag van vandaag, daarna meteen het vervolg.
--->
-<section class="slide s-groen" data-deel="Uitleg">
-  <div class="body">
-    <div class="split">
-      <div>
-        <span class="kicker">Deel 1 · Uitleg</span>
-        <h1 style="max-width:13ch">Voorspelt onze selectie wie doorstroomt?</h1>
-        <p class="lede" style="margin-top:clamp(14px,2vh,24px)">Die vraag krijgt elke selecterende opleiding, en hij is lastig te beantwoorden.</p>
-      </div>
-      <img class="illu" src="npuls/illustraties/verrekijker.svg" alt="">
-    </div>
-  </div>
-</section>
-
 <!-- ========== CEDA: HET VERVOLG (vooraf) ==========
-  Notities: begin van het CEDA-blok (13:20-14:05: vervolg, uitleg, eventueel demo). CEDA leidt het vervolg vooraf in, zodat deelnemers tijdens het werken al kunnen nadenken of
+  Notities: begin van het CEDA-blok (13:20-14:05: vervolg en uitleg; geen live demo). CEDA leidt het vervolg vooraf in, zodat deelnemers tijdens het werken al kunnen nadenken of
   hun opleiding verder wil. Doorontwikkelpunten uit het voorstel "Evaluatietool Selectie: het vervolg" (deel 1 en 2).
   Peil kort de interesse (handen omhoog); de namen halen we aan het eind op.
 -->
-<section class="slide s-wit" data-deel="Uitleg">
+<section class="slide s-lgeel" data-deel="Uitleg">
   <div class="slide-head">
     <span class="kicker">CEDA · Het vervolg</span>
     <h2>Na vandaag: <span class="hl">wie wil verder?</span></h2>
   </div>
   <div class="body">
-    <div class="grid g3">
-      <div class="card lgroen"><div class="ico groen"><i class="fa-solid fa-database"></i></div><h3>Eigen evaluatie</h3><p>Opleidingen die verder willen, helpen we met hun eigen data.</p></div>
-      <div class="card lblauw"><div class="ico blauw"><i class="fa-solid fa-screwdriver-wrench"></i></div><h3>Doorontwikkeling</h3><p>Onder andere vakresultaten als uitkomst, cohorten vergelijken, kandidatenpool.</p></div>
-      <div class="card lgeel"><div class="ico geel"><i class="fa-solid fa-comments"></i></div><h3>Jullie feedback</h3><p>We bundelen de punten en delen ze met de werkgroep.</p></div>
+    <div class="split">
+      <ol class="punten">
+        <li><span class="nr">1</span><b>Eigen evaluatie</b><span>Opleidingen die verder willen, helpen we met hun eigen data.</span></li>
+        <li><span class="nr">2</span><b>Doorontwikkeling</b><span>Onder andere vakresultaten als uitkomst, cohorten vergelijken, kandidatenpool.</span></li>
+        <li><span class="nr">3</span><b>Jullie feedback</b><span>We bundelen de punten en delen ze met de werkgroep.</span></li>
+      </ol>
+      <img class="illu" src="npuls/illustraties/handdruk.svg" alt="">
     </div>
     <div class="notitie"><p><strong>Denk er vandaag over na:</strong> aan het eind vragen we wie verder wil.</p></div>
   </div>
@@ -752,10 +770,14 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
     <h2>Drie bestanden erin, <span class="hl">een dashboard eruit</span></h2>
   </div>
   <div class="body">
-    <div class="grid g3">
-      <div class="card lblauw"><div class="ico blauw"><i class="fa-solid fa-file-excel"></i></div><h3>1. Selectiescores</h3><p>Scores per kandidaat van een eerder cohort.</p></div>
-      <div class="card lgeel"><div class="ico geel"><i class="fa-solid fa-sliders"></i></div><h3>2. Config</h3><p>Welke kolommen scores zijn; de tool stelt hem voor.</p></div>
-      <div class="card lgroen"><div class="ico groen"><i class="fa-solid fa-link"></i></div><h3>3. 1CijferHO</h3><p>DUO-inschrijvingen, gekoppeld via een BSN-vertaaltabel.</p></div>
+    <div class="flow">
+      <div class="blok"><div class="ico blauw"><i class="fa-solid fa-file-excel"></i></div><b>Selectiescores</b><span>Scores per kandidaat van een eerder cohort.</span></div>
+      <div class="op">+</div>
+      <div class="blok"><div class="ico geel"><i class="fa-solid fa-sliders"></i></div><b>Config</b><span>Welke kolommen scores zijn; de tool stelt hem voor.</span></div>
+      <div class="op">+</div>
+      <div class="blok"><div class="ico groen"><i class="fa-solid fa-link"></i></div><b>1CijferHO</b><span>DUO-inschrijvingen, gekoppeld via een BSN-vertaaltabel.</span></div>
+      <div class="op"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="blok uit"><div class="ico geel"><i class="fa-solid fa-chart-column"></i></div><b>Dashboard</b><span>Plus een PDF-rapport voor de selectiecommissie.</span></div>
     </div>
     <div class="notitie"><p><strong>Lokaal:</strong> de gegevens blijven op je eigen laptop.</p></div>
   </div>
@@ -928,20 +950,20 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
   </div>
 </section>
 
-<!-- ========== 8. LIVE DEMO (ref-a-scheider) ==========
-  Notities: waarschijnlijk overslaan: deelnemers gaan meteen zelf aan de slag. demo met demo_geneeskunde_2026 ("Universiteit Middelland", fictief; 500 aanmelders, 166 gestart).
+<!-- ========== 8. DE DEMODATA (ref-a-scheider) ==========
+  Notities: geen live demo; deelnemers klikken er in ronde 1 zelf doorheen. Kondig hier alleen de dataset aan:
+  demo_geneeskunde_2026 ("Universiteit Middelland", fictief; 500 aanmelders, 260 door naar ronde 2, 166 gestart).
   Inspiratie: de opzet (twee rondes: toetsen voor iedereen, dan MMI voor wie doorgaat) komt van de selectie
   Geneeskunde van de VU, een cohort van jaren geleden. Alles verzonnen; geen VU-gegevens.
-  Route: demodata laden, Wat valt op, Selectiescores, Verschiltoets, Regressie, PDF downloaden; kort de config-wizard.
 -->
 <section class="slide s-groen" data-deel="Uitleg">
   <div class="body">
     <div class="split">
       <div>
-        <span class="kicker">Live demo · 15 min</span>
+        <span class="kicker">Jullie demodata</span>
         <h1 style="max-width:13ch">Geneeskunde in twee rondes</h1>
-        <p class="lede" style="margin-top:clamp(14px,2vh,24px)">Fictieve data, 500 kandidaten, twee selectierondes.</p>
-        <p style="margin-top:clamp(10px,1.6vh,20px);font-size:clamp(14px,1.3vw,24px);max-width:34ch">Opzet geïnspireerd op de selectie Geneeskunde van de VU, een cohort van jaren geleden.</p>
+        <p class="lede" style="margin-top:clamp(14px,2vh,24px)">Fictief: 500 kandidaten. Ronde 1 toetsen voor iedereen, ronde 2 drie MMI-stations voor wie doorgaat.</p>
+        <p style="margin-top:clamp(10px,1.6vh,20px);font-size:clamp(14px,1.3vw,24px);max-width:34ch">Opzet geïnspireerd op de selectie Geneeskunde van de VU, een cohort van jaren geleden. Hier klikken jullie straks zelf doorheen.</p>
       </div>
       <img class="illu" src="npuls/illustraties/laptop-dashboard.svg" alt="">
     </div>
@@ -966,7 +988,7 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
 </section>
 
 <!-- ========== 10a0. INSTALLEREN (stappen) ==========
-  Notities: eenmalig; liefst vooraf, anders tijdens de demo. Bron README "Stap 1".
+  Notities: eenmalig; liefst vooraf, anders tijdens de uitleg. Bron README "Stap 1".
   Mac: uv via Terminal met curl -LsSf https://astral.sh/uv/install.sh | sh, dan cd naar de map.
 -->
 <section class="slide s-lgroen" data-deel="Aan de slag">
@@ -988,7 +1010,7 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
 <!-- ========== 10a. OPSTARTEN (stappen) ==========
   Notities: bron README "Stap 1. Installeren en de demo bekijken" en "Iets werkt niet". De eerste start duurt een paar
   minuten (uv haalt alles op). Veelvoorkomend: "uv wordt niet herkend" (PowerShell sluiten en opnieuw openen) en
-  "port 8050 in use" (de tool draait al in een ander venster). Laat de deelnemers dit tijdens de demo al doen, zodat
+  "port 8050 in use" (de tool draait al in een ander venster). Laat de deelnemers dit tijdens de uitleg al doen, zodat
   ronde 1 direct kan beginnen.
 -->
 <section class="slide s-lgroen" data-deel="Aan de slag">
