@@ -18,12 +18,12 @@ label: DOEL EN AGENDA
 Kicker: Doel en agenda · 180 min. Uitkomst: jullie hebben de tool zelf gebruikt, wij weten wat werkt en wat mist.
 - 13:00 Welkom en aanleiding (NVMO-werkgroep, ETHO) · 10 min
 - 13:10 NKO · 10 min
-- 13:20 CEDA: het vervolg en uitleg van de tool · 45 min
-- 14:05 Ronde 1: demodata en nabespreking · 25 min
-- 14:30 Pauze · 25 min
-- 14:55 Ronde 2: eigen route · 35 min
-- 15:30 Feedback · 25 min
-- 15:55 Afsluiting: wie gaat verder? · 5 min
+- 13:20 CEDA: het vervolg en uitleg van de tool · 25 min
+- 13:45 Ronde 1: demodata en nabespreking · 35 min
+- 14:20 Pauze · 25 min
+- 14:45 Ronde 2: eigen route · 35 min
+- 15:20 Feedback · 25 min
+- 15:45 Afsluiting: wie gaat verder? · 15 min
 Notes: ref-a-agenda. Ruim de helft van de middag werken de deelnemers zelf. Koppel = selectie-expert + dataprofessional van dezelfde opleiding. Bron programma: uitnodigingsmail (inleiding, uitleg, aan de slag, feedback); tijden zijn een voorstel van CEDA. Het vervolg staat bewust vooraan: deelnemers weten dan de hele middag waar het heen kan, en aan het eind vragen we alleen nog wie verder wil.
 
 ## Slide 2 — Het woord aan **NKO**
@@ -46,7 +46,7 @@ label: CEDA · HET VERVOLG
 - Doorontwikkeling: onder andere vakresultaten als uitkomst, cohorten vergelijken, kandidatenpool.
 - Jullie feedback: we bundelen de punten en delen ze met de werkgroep.
 Denk er vandaag over na: aan het eind vragen we wie verder wil.
-Notes: Begin van het CEDA-blok (13:20-14:05: vervolg en uitleg; geen live demo). CEDA leidt het vervolg vooraf in, zodat deelnemers tijdens het werken al kunnen nadenken of hun opleiding verder wil. Doorontwikkelpunten uit het voorstel "Evaluatietool Selectie: het vervolg" (deel 1 en 2). Peil kort de interesse (handen omhoog); de namen halen we aan het eind op.
+Notes: Begin van het CEDA-blok (13:20-13:45: vervolg en uitleg; geen live demo). CEDA leidt het vervolg vooraf in, zodat deelnemers tijdens het werken al kunnen nadenken of hun opleiding verder wil. Doorontwikkelpunten uit het voorstel "Evaluatietool Selectie: het vervolg" (deel 1 en 2). Peil kort de interesse (handen omhoog); de namen halen we aan het eind op.
 
 ## Slide 5 — Drie bestanden erin, **een dashboard eruit**
 type: kaarten
@@ -159,14 +159,14 @@ Notes: Bron: README "Stap 1. Installeren en de demo bekijken" en "Iets werkt nie
 ## Slide 16 — Ronde 1: **de demodata verkennen**
 type: werkvorm
 deel: Aan de slag
-label: IN KOPPELS · 20 MIN
-Timer 20 minuten. Invulvelden:
+label: IN KOPPELS · 30 MIN
+Timer 30 minuten. Invulvelden:
 - Wat valt op? Welk onderdeel hangt het sterkst samen met doorstroom?
 - Klopt het? Vind je dat terug in de Verschiltoets, ook na correctie?
 - Overlap: welke onderdelen meten volgens de Correlatie hetzelfde?
 - Samen: wat blijft over in de Regressie, en wat valt af?
 - Onduidelijk: wat snapte je niet tijdens het klikken?
-Notes: ref-a-werkvorm. 14:05-14:25, daarna 5 minuten nabespreken. Antwoord voor begeleiders: in de Geneeskunde-demo voorspelt de collegetoets doorstroom. De laatste rij is de feedback die we zoeken.
+Notes: ref-a-werkvorm. 13:45-14:15, daarna 5 minuten nabespreken. Antwoord voor begeleiders: in de Geneeskunde-demo voorspelt de collegetoets doorstroom. De laatste rij is de feedback die we zoeken.
 
 ## Slide 17 — Nabespreking: **de collegetoets springt eruit**
 type: kaarten
@@ -175,17 +175,17 @@ label: PLENAIR · 5 MIN
 - Wat zagen jullie? Twee koppels vertellen wat hun opviel.
 - Het antwoord: alleen de collegetoets verschilt ook na correctie.
 - Onduidelijk? Noem één ding dat je niet snapte.
-Notes: 14:25-14:30. Zelfde cijfers als de leesvoorbeelden (Verschiltoets: +0,49, p gecorrigeerd 0,007; alle andere onderdelen ns). Vraag eerst de koppels, onthul daarna het antwoord. Wat onduidelijk was, is directe feedback op de tool: notuleer het.
+Notes: 14:15-14:20. Zelfde cijfers als de leesvoorbeelden (Verschiltoets: +0,49, p gecorrigeerd 0,007; alle andere onderdelen ns). Vraag eerst de koppels, onthul daarna het antwoord. Wat onduidelijk was, is directe feedback op de tool: notuleer het.
 
 ::: html
 Timer (T start/pauze, R reset) en invulvelden; antwoorden blijven in de browser en gaan mee in het verslag.
 :::
 
-## Slide 18 — Pauze, **om 14:55 verder**
+## Slide 18 — Pauze, **om 14:45 verder**
 type: statement
 deel: Aan de slag
 Timer 25 minuten.
-Notes: 14:30-14:55. Bewust een lange pauze: tijd om bij te praten en om de tool alsnog te installeren als dat niet lukte.
+Notes: 14:20-14:45. Bewust een lange pauze (25 min): tijd om bij te praten en om de tool alsnog te installeren als dat niet lukte.
 
 ## Slide 19 — Loting-opleidingen: **de tool werkt per selectiecohort**
 type: split
@@ -206,13 +206,13 @@ Timer 35 minuten.
 - B. Andere demo: Farmacie-master (Leiden) of Psychologie-bachelor (Radboud).
 - C. Rapport: download de PDF. Geschikt voor je selectiecommissie?
 Eigen data is niet verplicht en blijft op je eigen laptop.
-Notes: ref-a-opties. 14:55-15:30. Route A kan alleen als het 1CijferHO-bestand vooraf met de BSN-vertaaltabel is omgezet (README stap 2); dat lukt niet in 35 minuten. Koppels met eigen data krijgen voorrang bij hulp: daar leren we het meest van (kolomnamen, koppeling, formaat). Bron demo's: CLAUDE.md "Demo data".
+Notes: ref-a-opties. 14:45-15:20. Route A kan alleen als het 1CijferHO-bestand vooraf met de BSN-vertaaltabel is omgezet (README stap 2); dat lukt niet in 35 minuten. Koppels met eigen data krijgen voorrang bij hulp: daar leren we het meest van (kolomnamen, koppeling, formaat). Bron demo's: CLAUDE.md "Demo data".
 
 ## Slide 21 — Wat werkt, **en wat mist?**
 type: sectie
 deel: Feedback
 Deel 3. Jullie feedback stuurt de doorontwikkeling.
-Notes: ref-a-scheider (blauw), illustratie gesprek. 15:30.
+Notes: ref-a-scheider (blauw), illustratie gesprek. 15:20.
 
 ## Slide 22 — Feedback per rol: **schrijf het op**
 type: werkvorm
@@ -225,12 +225,12 @@ Timer 10 minuten. Invulvelden:
 - Installatie (dataprofessional): lukte het met de handleiding?
 - Data (dataprofessional): past jullie selectiebestand in het formaat?
 - 1CijferHO (dataprofessional): was de koppeling te doen?
-Notes: 15:30-15:55. Eerst 10 min per koppel invullen, dan 15 min plenair ophalen. Iemand van CEDA notuleert in dit deck.
+Notes: 15:20-15:45. Eerst 10 min per koppel invullen, dan 15 min plenair ophalen. Iemand van CEDA notuleert in dit deck.
 
 ## Slide 23 — Afsluiting: **wie gaat verder?**
 type: werkvorm
 deel: Feedback
-label: VERVOLG · 5 MIN
+label: VERVOLG · 15 MIN
 Zoals aan het begin gezegd: we helpen opleidingen met hun eigen data en delen de feedback met de werkgroep.
 Invulvelden: wie wil verder met eigen data; belangrijkste wens. Knop: download verslag (.md).
-Notes: 15:55-16:00. Het vervolg is om 13:20 al ingeleid; hier alleen nog de namen ophalen. Noteer welke opleidingen verder willen. Download daarna het verslag (knop of toets D). Vragen achteraf: Aslam Tanjung, CEDA.
+Notes: 15:45-16:00. Het vervolg is om 13:20 al ingeleid; hier de namen ophalen, de belangrijkste wens noteren en ruimte laten voor een afsluitend woord van de werkgroep en NKO. Daarna Blijf in contact. Noteer welke opleidingen verder willen. Download daarna het verslag (knop of toets D). Vragen achteraf: Aslam Tanjung, CEDA.
