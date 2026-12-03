@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Evalueer je eigen selectie</title>
-<meta name="cedapress-bron" content="sha256:400bbb1fe9e1753b">
+<meta name="cedapress-bron" content="sha256:cef279fa439014ad">
 <meta name="cedapress-fancy" content="B">
 <!--
   cedapress HTML-frame (overgenomen uit clanna-frame v2: delen-navigatie, datacomponenten, GSAP-animaties) —
@@ -651,8 +651,7 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
       <tbody>
         <tr><td><i class="swatch" style="background:var(--npuls-geel)"></i>&nbsp; 13:00</td><td><strong>Welkom en aanleiding</strong></td><td>10 min</td></tr>
         <tr><td><i class="swatch" style="background:var(--npuls-roze)"></i>&nbsp; 13:10</td><td><strong>NKO</strong></td><td>10 min</td></tr>
-        <tr><td><i class="swatch" style="background:var(--npuls-geel)"></i>&nbsp; 13:20</td><td><strong>CEDA: het vervolg</strong></td><td>10 min</td></tr>
-        <tr><td><i class="swatch" style="background:var(--npuls-groen)"></i>&nbsp; 13:30</td><td><strong>Uitleg en live demo</strong></td><td>35 min</td></tr>
+        <tr><td><i class="swatch" style="background:var(--npuls-geel)"></i>&nbsp; 13:20</td><td><strong>CEDA: het vervolg en uitleg van de tool</strong></td><td>45 min</td></tr>
         <tr><td><i class="swatch" style="background:var(--npuls-oranje)"></i>&nbsp; 14:05</td><td><strong>Ronde 1: demodata en nabespreking</strong></td><td>35 min</td></tr>
         <tr><td><i class="swatch" style="background:var(--npuls-roze)"></i>&nbsp; 14:40</td><td><strong>Pauze</strong></td><td>15 min</td></tr>
         <tr><td><i class="swatch" style="background:var(--npuls-oranje)"></i>&nbsp; 14:55</td><td><strong>Ronde 2: eigen route</strong></td><td>35 min</td></tr>
@@ -723,7 +722,7 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
 </section>
 
 <!-- ========== CEDA: HET VERVOLG (vooraf) ==========
-  Notities: 13:20-13:30. CEDA leidt het vervolg vooraf in, zodat deelnemers tijdens het werken al kunnen nadenken of
+  Notities: begin van het CEDA-blok (13:20-14:05: vervolg, uitleg, eventueel demo). CEDA leidt het vervolg vooraf in, zodat deelnemers tijdens het werken al kunnen nadenken of
   hun opleiding verder wil. Doorontwikkelpunten uit het voorstel "Evaluatietool Selectie: het vervolg" (deel 1 en 2).
   Peil kort de interesse (handen omhoog); de namen halen we aan het eind op.
 -->
@@ -810,7 +809,7 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
 </section>
 
 <!-- ========== 7. ZO LEES JE HET 1/2: SCOREGROEPEN (scorebalken) ==========
-  Notities: uitgewerkt voorbeeld vóór de demo, zodat de selectie-expert weet waar hij naar kijkt. Begin bij
+  Notities: Snel doorheen: zeg dat er statistiek bij komt kijken en ga er niet diep op in. uitgewerkt voorbeeld vóór de demo, zodat de selectie-expert weet waar hij naar kijkt. Begin bij
   percentages, niet bij statistiek: dit is de tabel die een commissie direct kan lezen. Cijfers:
   retentie_per_scoregroep op demo_geneeskunde_2026 (148 doorgestroomd, 18 niet naar jaar 2; per groep 37/49,
   33/35, 40/41, 38/41). Het patroon is geen rechte lijn: boven de laagste groep maakt de score weinig uit. Dat is
@@ -841,7 +840,7 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
 </section>
 
 <!-- ========== 8. ZO LEES JE HET 2/2: VERSCHILTOETS (tabel + stappen) ==========
-  Notities: zelfde tabblad, de tabel erboven. Kolomnamen zoals in de tool (vergelijk_succes_per_item,
+  Notities: Snel doorheen, niet te diep. zelfde tabblad, de tabel erboven. Kolomnamen zoals in de tool (vergelijk_succes_per_item,
   demo_geneeskunde_2026). Effectgrootte is de rank-biseriale correlatie r; de kans dat een willekeurige doorstromer
   hoger scoort dan een willekeurige stopper is (r+1)/2 = 0,745, dus ongeveer 3 van de 4. 95%-BI collegetoets
   +0,28 tot +0,69. De correctie is Benjamini-Hochberg over de negen items; de ruwe p is < 0,001. MMI ethisch: −0,27
@@ -899,8 +898,38 @@ td .leesnum{background:var(--npuls-oranje);color:var(--npuls-zwart);margin:0 0 0
   </div>
 </section>
 
+<!-- ========== 9b. DIT KAN, DIT KAN NIET ==========
+  Notities: verwachtingen managen. Bron: CLAUDE.md (data flow, de vier groepen, policy framing) en de doorontwikkelpunten.
+  Loting komt in de middag terug bij de lotingslide. Cohorten vergelijken en vakresultaten staan op de lijst voor doorontwikkeling.
+  Data blijft lokaal: de tool draait op de eigen laptop, er gaat niets naar CEDA.
+-->
+<section class="slide s-wit" data-deel="Uitleg">
+  <div class="slide-head">
+    <span class="kicker">Verwachtingen</span>
+    <h2>Wat de tool <span class="hl">wel en niet kan</span></h2>
+  </div>
+  <div class="body">
+    <div class="grid g2">
+      <div class="card lgroen"><h3>Dit kan</h3>
+        <ul class="ticks">
+          <li><i class="fa-solid fa-check" style="color:var(--npuls-groen)"></i><span>Eén selectiecohort evalueren: scores naast doorstroom naar jaar 2 (master: diploma)</span></li>
+          <li><i class="fa-solid fa-check" style="color:var(--npuls-groen)"></i><span>Per onderdeel zien welk verschil groter is dan toeval</span></li>
+          <li><i class="fa-solid fa-check" style="color:var(--npuls-groen)"></i><span>Scoreverschillen naar geslacht en vooropleiding (gestarte studenten)</span></li>
+          <li><i class="fa-solid fa-check" style="color:var(--npuls-groen)"></i><span>Een PDF-rapport voor de selectiecommissie, lokaal op je eigen laptop</span></li>
+        </ul></div>
+      <div class="card loranje"><h3>Dit kan (nog) niet</h3>
+        <ul class="ticks">
+          <li><i class="fa-solid fa-xmark" style="color:var(--npuls-oranje)"></i><span><strong>Loting</strong>: zonder selectiescores valt er niets te evalueren</span></li>
+          <li><i class="fa-solid fa-xmark" style="color:var(--npuls-oranje)"></i><span>Selectie- en lotingcohorten of meerdere jaren vergelijken</span></li>
+          <li><i class="fa-solid fa-xmark" style="color:var(--npuls-oranje)"></i><span>Andere uitkomsten, zoals cijfers of vakresultaten</span></li>
+          <li><i class="fa-solid fa-xmark" style="color:var(--npuls-oranje)"></i><span>Iets zeggen over afgewezen kandidaten: zij hebben geen uitkomst</span></li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
 <!-- ========== 8. LIVE DEMO (ref-a-scheider) ==========
-  Notities: demo met demo_geneeskunde_2026 ("Universiteit Middelland", fictief; 500 aanmelders, 166 gestart).
+  Notities: waarschijnlijk overslaan: deelnemers gaan meteen zelf aan de slag. demo met demo_geneeskunde_2026 ("Universiteit Middelland", fictief; 500 aanmelders, 166 gestart).
   Inspiratie: de opzet (twee rondes: toetsen voor iedereen, dan MMI voor wie doorgaat) komt van de selectie
   Geneeskunde van de VU, een cohort van jaren geleden. Alles verzonnen; geen VU-gegevens.
   Route: demodata laden, Wat valt op, Selectiescores, Verschiltoets, Regressie, PDF downloaden; kort de config-wizard.
